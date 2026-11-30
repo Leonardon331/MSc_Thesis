@@ -7,7 +7,7 @@ works with uv
 in Terminal:
 - cd to MSc_Thesis/
 - run uv sync (without "run")
-environment should become recreated
+<br>
 
 # Project Code
 1. object feature data generation from segmentation masks (project_data/extract_object_features.py),
