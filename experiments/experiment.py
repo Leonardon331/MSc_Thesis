@@ -63,10 +63,10 @@ logging.getLogger("mlflow.tracing.export.async_export_queue").setLevel(logging.W
 # 4. AGENT ARCHITECTURE
 agent = Agent(MODEL, model_settings=SETTINGS or None, retries=RETRIES or None)
 
-COLUMNS = """run_id trace_id timestamp model_name settings question_index question
+COLUMNS = """run_id trace_id timestamp design model_name settings question_index question
 answer reasoning status error latency_seconds input_tokens output_tokens total_tokens
 llm_request_count tool_call_count context_window_tokens
-max_context_usage_percent_estimated observed_retries""".split()
+peak_context_usage_percent_estimated observed_retries""".split()
 
 
 async def main():
@@ -123,9 +123,12 @@ async def main():
             "data_sha256": hashlib.sha256(DATA_FILE.read_bytes()).hexdigest(),
             "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         })
+        
+        timestamp = datetime.now().astimezone().isoformat(timespec="seconds").replace(":", "-")
         output = (HERE / "results" / AGENT_DESIGN / MODEL_NAME.replace(":", "-")
-                  / run.info.run_id / "experiment_results.csv")
+                / f"experiment_results_{timestamp}.csv")
         output.parent.mkdir(parents=True, exist_ok=True)
+
         try:
             with output.open("w", newline="", encoding="utf-8") as f:
                 writer = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -170,7 +173,8 @@ async def main():
                     )
                     writer.writerow({
                         "run_id": run.info.run_id, "trace_id": trace_id,
-                        "timestamp": timestamp, "model_name": MODEL, "settings": settings,
+                        "timestamp": timestamp, "design": AGENT_DESIGN,
+                        "model_name": MODEL, "settings": settings,
                         "question_index": i, "question": question,
                         "answer": answer, "reasoning": reasoning,
                         "status": "failed" if error else "success", "error": error,
@@ -180,7 +184,7 @@ async def main():
                         "total_tokens": usage.total_tokens if known else "",
                         "llm_request_count": usage.requests, "tool_call_count": usage.tool_calls,
                         "context_window_tokens": context,
-                        "max_context_usage_percent_estimated": context_used,
+                        "peak_context_usage_percent_estimated": context_used,
                         "observed_retries": retries,
                     })
                     f.flush()
