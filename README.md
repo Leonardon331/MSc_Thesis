@@ -1,5 +1,5 @@
-# MSc_Thesis
-Code for my master's thesis at the Advanced Microscopy and T1D Research Group (Ben Giepmans, UMCG Groningen) under supervision of Peter Duinkerken and Ahmad Alsahaf
+# Master Thesis GitHub, Computational Biology MSc
+Data and Code for my master's thesis at the Advanced Microscopy and T1D Research Group (Ben Giepmans, UMCG Groningen) under supervision of Peter Duinkerken and Ahmad Alsahaf
 
 # Python Environment
 works with uv
