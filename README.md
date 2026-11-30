@@ -3,6 +3,7 @@ Code for my master's thesis at the Advanced Microscopy and T1D Research Group (B
 
 # Python Environment
 works with uv
+<br>
 in Terminal:
 - cd to MSc_Thesis/
 - run uv sync (without "run")
