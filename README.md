@@ -4,9 +4,9 @@ Data and Code for my master's thesis at the Advanced Microscopy and T1D Research
 # Python Environment
 works with uv
 <br>
-in Terminal:
-- cd to MSc_Thesis/
-- run uv sync (without "run")
+recreate in Terminal:
+1. cd to MSc_Thesis/
+2. run uv sync (without "run")
 
 # Project Code
 1. object feature data generation from segmentation masks (project_data/extract_object_features.py),
