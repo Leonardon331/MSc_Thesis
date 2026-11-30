@@ -6,4 +6,4 @@ works with uv
 in Terminal:
 - cd to MSc_Thesis/
 - run uv sync (without "run")
-environment should be recreated
+environment should become recreated
