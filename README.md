@@ -9,7 +9,7 @@ in Terminal:
 - run uv sync (without "run")
 environment should become recreated
 
-# Project Content
+# Project Code
 1. object feature data generation from segmentation masks (project_data/extract_object_features.py),
 2. QA benchmark generation from object feature data (benchmarks/Build_QA_benchmark.ipynb),
 3. code to run agents (experiments/experiment.py)
