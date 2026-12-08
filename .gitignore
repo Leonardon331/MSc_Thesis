@@ -1,0 +1,8 @@
+# Virtual environment
+.venv/
+
+# Raw project data
+/project_data/Ahmad Data/
+
+# MLflow experiment tracking
+/experiments/.mlflow/

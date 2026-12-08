@@ -72,7 +72,7 @@ peak_context_usage_percent_estimated observed_retries""".split()
 async def main():
     # 5. LOAD INPUTS AND PREPARE OLLAMA BEFORE MEASURING
     questions = pd.read_csv(QUESTIONS_FILE)["question"][:QUESTION_LIMIT]
-    data_text = pd.read_csv(DATA_FILE).to_string(index=False)
+    data_text = pd.read_csv(DATA_FILE).to_csv(index=False)
 
     client = ollama.Client(host=os.environ["OLLAMA_BASE_URL"].removesuffix("/v1"))
     try:
