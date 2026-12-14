@@ -1,0 +1,496 @@
+{
+  "object": [
+    "objet",
+    "objeckt",
+    "objeect",
+    "objct",
+    "obect"
+  ],
+  "objects": [
+    "objekts",
+    "objeccts",
+    "objeckts",
+    "objcts",
+    "obects"
+  ],
+  "object_id": [
+    "objct_id",
+    "obejct_id",
+    "objectt_id",
+    "object_iid"
+  ],
+  "organelle": [
+    "orgaganel",
+    "orrganeel",
+    "organell",
+    "oganel",
+    "organel"
+  ],
+  "organelles": [
+    "organnelles",
+    "organels",
+    "organells",
+    "organeles"
+  ],
+  "area": [
+    "areea",
+    "arrea",
+    "aera",
+    "arae",
+    "arreaa"
+  ],
+  "intensity": [
+    "intensitty",
+    "intensiy",
+    "intesity",
+    "intenisty",
+    "intenssity"
+  ],
+  "label": [
+    "lable",
+    "labell",
+    "laebl",
+    "labl"
+  ],
+  "centroid": [
+    "centriod",
+    "centroiid",
+    "centrod",
+    "centrodi"
+  ],
+  "centroids": [
+    "centriods",
+    "centroidss",
+    "centrodis",
+    "centrois"
+  ],
+  "centroid_x": [
+    "centriod_x",
+    "centroidx",
+    "centroid_xx",
+    "centrod_x"
+  ],
+  "centroid_y": [
+    "centriod_y",
+    "centroidy",
+    "centroid_yy",
+    "centrod_y"
+  ],
+  "size": [
+    "szie",
+    "sise",
+    "siize",
+    "siz"
+  ],
+  "sizes": [
+    "siezs",
+    "sises",
+    "sizees",
+    "sizs"
+  ],
+  "feature": [
+    "feautre",
+    "featre",
+    "featture",
+    "featur"
+  ],
+  "features": [
+    "feautres",
+    "featuers",
+    "featrues",
+    "featuress"
+  ],
+  "entry": [
+    "entyr",
+    "enrty",
+    "entrry",
+    "etry"
+  ],
+  "correlation": [
+    "corelation",
+    "correllation",
+    "correaltion",
+    "correlattion"
+  ],
+  "pearson": [
+    "pearrson",
+    "paerson",
+    "peason",
+    "preason"
+  ],
+  "spearman": [
+    "sperman",
+    "spearmann",
+    "spaerman",
+    "spearmna"
+  ],
+  "count": [
+    "coutn",
+    "cuont",
+    "coount",
+    "coumnt"
+  ],
+  "total": [
+    "toatl",
+    "totla",
+    "totall",
+    "ttoal"
+  ],
+  "average": [
+    "avarage",
+    "avreage",
+    "avergage",
+    "averrage"
+  ],
+  "median": [
+    "medain",
+    "mediam",
+    "medein"
+  ],
+  "lower": [
+    "lowre",
+    "loewr",
+    "lowwer",
+    "lwer"
+  ],
+  "upper": [
+    "uppper",
+    "uper",
+    "uppr",
+    "upepr"
+  ],
+  "quartile": [
+    "quaritle",
+    "quartlie",
+    "quartil",
+    "quatrile"
+  ],
+  "linear": [
+    "linera",
+    "lienar",
+    "linar",
+    "linearr"
+  ],
+  "interpolation": [
+    "interploation",
+    "interpolaton",
+    "interpollation",
+    "interporlation"
+  ],
+  "sample": [
+    "sampl",
+    "smple",
+    "smaple",
+    "sampel"
+  ],
+  "standard": [
+    "standrad",
+    "stanard",
+    "standdard",
+    "stnadard"
+  ],
+  "deviation": [
+    "devaition",
+    "deviaton",
+    "devation",
+    "deviaiton"
+  ],
+  "variance": [
+    "varaince",
+    "vairance",
+    "varience",
+    "variannce"
+  ],
+  "sum": [
+    "smu",
+    "suum",
+    "summ",
+    "summm"
+  ],
+  "product": [
+    "prodcut",
+    "prodcuct",
+    "prodct",
+    "produuct"
+  ],
+  "quotient": [
+    "qoutient",
+    "quotent",
+    "quotinet",
+    "quottient"
+  ],
+  "absolute": [
+    "aboslute",
+    "absolut",
+    "absoluute",
+    "asbolute"
+  ],
+  "difference": [
+    "diffrence",
+    "differnce",
+    "diference",
+    "differnece"
+  ],
+  "calculation": [
+    "calcuation",
+    "calculaton",
+    "calcualtion",
+    "calcluation"
+  ],
+  "number": [
+    "nubmer",
+    "numbr",
+    "nummber",
+    "nuber"
+  ],
+  "numbers": [
+    "numbres",
+    "numbrs",
+    "nummbers",
+    "nubmers"
+  ],
+  "Euclidean": [
+    "Euclidian",
+    "Eucledian",
+    "Euclideean",
+    "Eucledean"
+  ],
+  "distance": [
+    "distnace",
+    "distace",
+    "distanse",
+    "distaance"
+  ],
+  "distances": [
+    "distnaces",
+    "distancess",
+    "distaces",
+    "distanes"
+  ],
+  "closest": [
+    "cloesst",
+    "closset",
+    "clossest",
+    "cloest",
+    "clsoest"
+  ],
+  "farthest": [
+    "farest",
+    "farthset",
+    "farhtest"
+  ],
+  "apart": [
+    "aprat",
+    "appart",
+    "aparrt",
+    "aprt"
+  ],
+  "smallest": [
+    "smalest",
+    "smallset",
+    "smallets",
+    "smalelst"
+  ],
+  "largest": [
+    "lagrest",
+    "largset",
+    "largets",
+    "largst"
+  ],
+  "minimum": [
+    "minimun",
+    "minumum",
+    "minimmum",
+    "minimu"
+  ],
+  "maximum": [
+    "maximun",
+    "maxmimum",
+    "maximumm",
+    "maxium"
+  ],
+  "image": [
+    "iamge",
+    "imgae",
+    "immage",
+    "imge"
+  ],
+  "quadrant": [
+    "quandrant",
+    "qudrant",
+    "quadrent"
+  ],
+  "Quadrants": [
+    "Qudrants",
+    "Quandrants",
+    "Quadrents",
+    "Quadtrants"
+  ],
+  "circle": [
+    "circel",
+    "circl",
+    "cirlce",
+    "circcle"
+  ],
+  "circles": [
+    "cirles",
+    "circels",
+    "circless",
+    "cirlces"
+  ],
+  "straight": [
+    "straigth",
+    "straigt",
+    "straght",
+    "stright"
+  ],
+  "line": [
+    "lien",
+    "linne",
+    "lne",
+    "liine"
+  ],
+  "endpoint": [
+    "endpiont",
+    "endpont",
+    "endpoitn",
+    "endpoinnt"
+  ],
+  "intersection": [
+    "intersecton",
+    "interseciton",
+    "intersecion",
+    "intersetion"
+  ],
+  "cross": [
+    "corss",
+    "cros",
+    "crross",
+    "croos"
+  ],
+  "crossing": [
+    "corssing",
+    "crosing",
+    "crossign",
+    "crosssing"
+  ],
+  "overlap": [
+    "overlp",
+    "overalp",
+    "overlapp",
+    "ovrelap"
+  ],
+  "Tangency": [
+    "Tangecny",
+    "Tangncy",
+    "Tangancy",
+    "Tangnecy"
+  ],
+  "Tangent": [
+    "Tanget",
+    "Tangant",
+    "Tangnet",
+    "Tanggent"
+  ],
+  "top": [
+    "tpo",
+    "toop",
+    "tp"
+  ],
+  "bottom": [
+    "botom",
+    "btottom",
+    "bottomm",
+    "bottm"
+  ],
+  "left": [
+    "lef",
+    "lefft",
+    "lfet",
+    "lefy"
+  ],
+  "right": [
+    "rigth",
+    "righ",
+    "rihgt",
+    "rightt"
+  ],
+  "coordinate": [
+    "coordiante",
+    "coodinate",
+    "coordiate",
+    "coordinat"
+  ],
+  "axes": [
+    "axse",
+    "axess",
+    "aesx",
+    "axesss"
+  ],
+  "half": [
+    "hlaf",
+    "haalf",
+    "halff",
+    "hafl"
+  ],
+  "boundaries": [
+    "boundries",
+    "boundaires",
+    "boundaris",
+    "boundarys"
+  ],
+  "increases": [
+    "increaes",
+    "increasses",
+    "increses",
+    "increseas"
+  ],
+  "downwards": [
+    "downards",
+    "downwads",
+    "downwars",
+    "downwardss"
+  ],
+  "belong": [
+    "belogn",
+    "belng",
+    "bellong",
+    "belon"
+  ],
+  "first": [
+    "frist",
+    "fisrt",
+    "firts",
+    "firrst"
+  ],
+  "item": [
+    "itme",
+    "ietm",
+    "itemm",
+    "itm"
+  ],
+  "list": [
+    "lsit",
+    "lisst",
+    "lits",
+    "lst"
+  ],
+  "sorted": [
+    "sotred",
+    "sortde",
+    "sorrted",
+    "sorded"
+  ],
+  "ascendingly": [
+    "ascendignly",
+    "ascendinly",
+    "ascendigly",
+    "ascedingly"
+  ],
+  "ascending": [
+    "ascendign",
+    "asending",
+    "ascendig",
+    "ascendinng"
+  ]
+}

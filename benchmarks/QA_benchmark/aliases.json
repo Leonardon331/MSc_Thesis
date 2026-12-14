@@ -1,0 +1,62 @@
+{
+  "exocrine_granules": [
+    "exocrine granules",
+    "exocrine-granules",
+    "exocrine secretory granules",
+    "exocrine pancreatic granules",
+    "pancreatic exocrine granules",
+    "zymogen granules",
+    "zymogen granule",
+    "pancreatic zymogen granules",
+    "acinar cell zymogen granules",
+    "enzyme-containing secretory granules"
+  ],
+  "glucagon": [
+    "glucagon granules",
+    "glucagon granule",
+    "glucagon secretory granules",
+    "glucagon-containing granules",
+    "glucagon-containing vesicles",
+    "glucagon storage granules",
+    "pancreatic glucagon granules",
+    "alpha-cell glucagon granules",
+    "glucagon-positive granules"
+  ],
+  "insulin": [
+    "insulin granules",
+    "insulin granule",
+    "insulin secretory granules",
+    "insulin-containing granules",
+    "insulin-containing vesicles",
+    "insulin storage granules",
+    "pancreatic insulin granules",
+    "beta-cell insulin granules",
+    "insulin-positive granules"
+  ],
+  "nucleic_acids": [
+    "nucleic acids",
+    "nucleic acid",
+    "nucleic-acids",
+    "nucleic-acid",
+    "nucleic acid material",
+    "nucleic acid structures",
+    "nucleic acid-containing structures",
+    "nucleic acid regions",
+    "DNA and RNA",
+    "DNA/RNA",
+    "Nuclei-like",
+    "Nucleus-like"
+  ],
+  "pp_or_ghrelin": [
+    "PP or ghrelin",
+    "PP/ghrelin",
+    "PP / ghrelin",
+    "PP-or-ghrelin",
+    "pp or ghrelin",
+    "pancreatic polypeptide or ghrelin",
+    "pancreatic polypeptide / ghrelin",
+    "pancreatic polypeptide (PP) or ghrelin",
+    "PP or ghrelin granules",
+    "PP/ghrelin secretory granules"
+  ]
+}

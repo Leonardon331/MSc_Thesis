@@ -5,11 +5,12 @@ import pandas as pd
 import tifffile
 from skimage.measure import regionprops_table
 
-# Input and output directory
-root = Path("/Users/leo/Groningen/Groningen_Local_Project/Thesis/MSc_Thesis")
-output_dir = root / "project_data" / "cleaned_data"
+# Configuration
+data_dir = Path(
+    "/Users/leo/Groningen/Groningen_Local_Project/"
+    "Thesis/MSc_Thesis/project_data/stitched"
+)
 
-# Object properties
 properties = [
     "label",
     "centroid",
@@ -25,53 +26,27 @@ properties = [
     "intensity_max",
 ]
 
-# Load the segmentation dataset
-with np.load(output_dir / "masks.npz") as data:
+# Load the spatially aligned EM image and global instance mask.
+image = tifffile.imread(data_dir / "stitched_image.tiff")
+with np.load(data_dir / "stitched_masks.npz") as data:
     labels = data["labels"]
     object_classes = data["object_classes"]
-    image_files = data["image_files"]
 
-tables = []
+# Extract one row per nonzero object ID across the entire mosaic.
+df = pd.DataFrame(
+    regionprops_table(labels, intensity_image=image, properties=properties)
+).rename(columns={
+    "label": "object_id",
+    "centroid-0": "centroid_y",
+    "centroid-1": "centroid_x",
+})
 
-# Extract object features for each tile
-for label_image, image_file in zip(labels, image_files):
-    image = tifffile.imread(output_dir / image_file)
+# Global object IDs start at 1; the corresponding class array starts at 0.
+df["object_class"] = object_classes[df["object_id"].to_numpy(dtype=int) - 1]
 
-    features = regionprops_table(
-        label_image,
-        intensity_image=image,
-        properties=properties,
-    )
+# Minimum-area filtering has already been applied to the saved mask.
+# Save a single feature table, preserving the original feature column order.
+columns = ["object_id", "object_class", "centroid_x", "centroid_y", *properties[2:]]
+df[columns].to_csv(data_dir / "object_features.csv", index=False)
 
-    df = pd.DataFrame(features)
-
-    df = df.rename(columns={
-        "label": "object_id",
-        "centroid-0": "centroid_y",
-        "centroid-1": "centroid_x",
-    })
-
-    df["object_class"] = object_classes[
-        df["object_id"].to_numpy(dtype=int) - 1
-    ]
-    df["image_file"] = image_file
-
-    tables.append(df)
-
-    print(f"{image_file}: extracted {len(df)} objects")
-
-# Combine object features across all tiles
-df = pd.concat(tables, ignore_index=True)
-
-columns = [
-    "object_id",
-    "image_file",
-    "object_class",
-    "centroid_x",
-    "centroid_y",
-    *properties[2:],
-]
-
-df[columns].to_csv(output_dir / "object_features.csv", index=False)
-
-print(f"Saved features for {len(df)} objects")
+print(f"Saved features for {len(df)} objects.")
