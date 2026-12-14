@@ -1,8 +1,8 @@
 """Conditional percentage
 
 Example question:
-Among all objects with circle diameter at least 30.9625, what percentage have minimum intensity
-above 136.0? Use circles with the same area as each object.
+Among all objects with circle diameter at least 30, what percentage have minimum intensity
+above 135? Use circles with the same area as each object.
 
 Answer calculation:
 1. Select the specified population and derive any requested feature.
@@ -27,6 +27,22 @@ FEATURES = [
     "circularity",
     "equivalent_diameter",
 ]
+
+
+ROUNDING_INCREMENTS = {
+    "area": 100,
+    "perimeter": 10,
+    "eccentricity": 0.05,
+    "solidity": 0.01,
+    "orientation": 0.1,
+    "intensity_mean": 5,
+    "intensity_median": 5,
+    "intensity_std": 1,
+    "intensity_min": 5,
+    "intensity_max": 5,
+    "circularity": 0.05,
+    "equivalent_diameter": 5,
+}
 
 
 def generate_question(data, rng, labels):
@@ -57,7 +73,9 @@ def generate_question(data, rng, labels):
         selected_class = rng.choice(sorted(data.object_class.unique()))
 
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(data[feature], rng.uniform(0.1, 0.9))), 4)
+        increment = ROUNDING_INCREMENTS[feature]
+        threshold = float(np.quantile(data[feature], rng.uniform(0.1, 0.9)))
+        threshold = round(round(threshold / increment) * increment, 2)
 
         selected = data[data[feature] > threshold]
 
@@ -96,7 +114,9 @@ def generate_question(data, rng, labels):
             selected_objects = data[data.object_class == selected_class]
 
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(selected_objects.eccentricity, rng.uniform(0.1, 0.9))), 4)
+        increment = ROUNDING_INCREMENTS["eccentricity"]
+        threshold = float(np.quantile(selected_objects.eccentricity, rng.uniform(0.1, 0.9)))
+        threshold = round(round(threshold / increment) * increment, 2)
 
         selected = selected_objects[selected_objects.eccentricity > threshold]
         axis = rng.choice(["vertical", "horizontal"])
@@ -166,7 +186,9 @@ def generate_question(data, rng, labels):
 
     for selected_feature in (feature1, feature2):
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(selected_objects[selected_feature], rng.uniform(0.1, 0.9))), 4)
+        increment = ROUNDING_INCREMENTS[selected_feature]
+        threshold = float(np.quantile(selected_objects[selected_feature], rng.uniform(0.1, 0.9)))
+        threshold = round(round(threshold / increment) * increment, 2)
 
         thresholds.append(threshold)
 

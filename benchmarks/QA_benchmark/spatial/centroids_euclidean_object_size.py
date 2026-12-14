@@ -1,8 +1,9 @@
 """Centroid distance between area-ranked objects
 
 Example question:
-What is the Euclidean distance between the centroids of the largest object by area and the
-third-largest object by area? Rank tied objects by ascending object ID.
+The image is 5016 pixels wide and 5656 pixels high.
+What is the Euclidean distance between the centroids of the largest object and the
+fourth-smallest object? Rank tied objects by ascending object ID.
 
 Answer calculation:
 1. Rank all objects by area, breaking ties by ID.
@@ -18,6 +19,8 @@ RANK_PREFIX = {1: "", 2: "second-", 3: "third-", 4: "fourth-"}
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     rank1, rank2 = rng.choices(range(1, min(4, len(data)) + 1), k=2)
     direction1, direction2 = rng.choices(["smallest", "largest"], k=2)
@@ -51,8 +54,8 @@ def generate_question(data, rng, labels):
     # Question generation
     question = (
         f"What is the Euclidean distance between the centroids of the "
-        f"{RANK_PREFIX[rank1]}{direction1} object by area "
-        f"and the {RANK_PREFIX[rank2]}{direction2} object by area?"
+        f"{RANK_PREFIX[rank1]}{direction1} object "
+        f"and the {RANK_PREFIX[rank2]}{direction2} object?"
     )
 
     question += " Rank tied objects by ascending object ID."
@@ -64,7 +67,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": ["area", "object_id"] + CENTROID_COLUMNS,
         "operations": methods + ["euclidean_distance"],

@@ -1,7 +1,9 @@
 """Centroid analysis in a rectangle
 
 Example question:
-How many glucagon objects have centroids within the rectangle 0 <= x < 1881, 2121 <= y < 5656?
+The image is 5016 pixels wide and 5656 pixels high.
+What is the density of pp_or_ghrelin object centroids per 10,000 square pixels of canvas area in
+the rectangle 627 <= x < 2508, 2828 <= y < 3535, including background?
 
 Answer calculation:
 1. Select the specified population.
@@ -79,7 +81,7 @@ def generate_question(data, rng, labels):
         density_methods.extend(["filter", "count", "divide", "multiply"])
 
         return {
-            "text": question,
+            "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
             "answer": answer,
             "columns": density_columns,
             "operations": density_methods,
@@ -126,7 +128,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

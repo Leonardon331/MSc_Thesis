@@ -2,8 +2,8 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-What is the area-weighted mean intensity of all objects with centroids in the bottom-left
-quadrant?
+What is the area-weighted mean intensity of exocrine_granules objects with centroids in the
+top-left quadrant?
 
 Answer calculation:
 1. Select objects in the specified class and quadrant, if any.
@@ -58,7 +58,7 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        f"What is the area-weighted intensity_mean of {selected_class or 'all'} "
+        f"What is the area-weighted mean intensity of {selected_class or 'all'} "
         f"objects{region_text}?"
     )
 

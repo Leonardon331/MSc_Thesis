@@ -1,8 +1,10 @@
 """Neighbors within a circle edge distance
 
 Example question:
-Model objects as circles based on their areas. Overlapping circles have zero edge distance. How
-many other objects are within a circle edge distance of 84.9 pixels from object 317?
+The image is 5016 pixels wide and 5656 pixels high.
+Model objects as circles based on their areas. Overlapping circles have zero edge distance.
+Which other pp_or_ghrelin objects are within 901 pixels of object 267, measured between
+circle edges? Return object IDs in ascending order.
 
 Answer calculation:
 1. Select eligible objects other than the anchor.
@@ -18,6 +20,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     answer_format = rng.choice(["count", "list"])
 
@@ -51,7 +55,8 @@ def generate_question(data, rng, labels):
     # Sample a radius from nearby object distances.
     nearby_distances = np.sort(edge_distances)[:20]
 
-    radius = round(float(rng.choice(nearby_distances)), 2)
+    sampled_distance = float(rng.choice(nearby_distances))
+    radius = max(1, round(sampled_distance)) if sampled_distance > 0 else 0
 
     # Question generation
     if selected_class is not None:
@@ -60,8 +65,8 @@ def generate_question(data, rng, labels):
         selected_class_text = ""
 
     condition = (
-        f"other {selected_class_text}objects are within a circle edge distance of {radius} "
-        f"pixels from object {anchor_object.object_id}?"
+        f"other {selected_class_text}objects are within {radius} pixels of object {anchor_object.object_id}, "
+        f"measured between circle edges?"
     )
 
     if answer_format == "list":
@@ -111,7 +116,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

@@ -1,9 +1,10 @@
 """Circles intersected by a centroid line
 
 Example question:
-Model all objects as circles based on their areas. How many circles does the line connecting
-the centroids of the largest object by area and the smallest glucagon object by area intersect?
-Exclude the endpoint objects. Rank tied objects by ascending object ID.
+The image is 5016 pixels wide and 5656 pixels high.
+Model insulin objects as circles based on their areas. How many circles does the line segment
+connecting the centroids of the smallest glucagon object and the smallest pp_or_ghrelin object
+intersect? Exclude the endpoint objects. Rank tied objects by ascending object ID.
 
 Answer calculation:
 1. Identify the two area-ranked endpoint objects.
@@ -18,6 +19,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     # Sample two class scopes and area directions.
     class1 = rng.choice(sorted(data.object_class.unique()) + [None])
@@ -87,8 +90,8 @@ def generate_question(data, rng, labels):
 
     question = (
         f"Model {selected_class or 'all'} objects as circles based on their areas. How many circles does the "
-        f"line connecting the centroids of the {direction1} {class1_text}object by area and the {direction2} "
-        f"{class2_text}object by area intersect? Exclude the endpoint objects."
+        f"line segment connecting the centroids of the {direction1} {class1_text}object and the {direction2} "
+        f"{class2_text}object intersect? Exclude the endpoint objects."
     )
 
     question += " Rank tied objects by ascending object ID."
@@ -121,7 +124,7 @@ def generate_question(data, rng, labels):
     methods.extend(["equivalent_circle", "line_intersection", "count"])
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

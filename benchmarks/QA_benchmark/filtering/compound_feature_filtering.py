@@ -1,7 +1,7 @@
 """Compound feature filtering
 
 Example question:
-How many glucagon objects have median intensity above 126.7704 and solidity at most 0.9666?
+How many glucagon objects have median intensity above 125 and solidity at most 0.97?
 
 Answer calculation:
 1. Select the specified population and calculate any requested derived feature.
@@ -25,6 +25,22 @@ FEATURES = [
     "circularity",
     "equivalent_diameter",
 ]
+
+
+ROUNDING_INCREMENTS = {
+    "area": 100,
+    "perimeter": 10,
+    "eccentricity": 0.05,
+    "solidity": 0.01,
+    "orientation": 0.1,
+    "intensity_mean": 5,
+    "intensity_median": 5,
+    "intensity_std": 1,
+    "intensity_min": 5,
+    "intensity_max": 5,
+    "circularity": 0.05,
+    "equivalent_diameter": 5,
+}
 
 
 def generate_question(data, rng, labels):
@@ -65,10 +81,14 @@ def generate_question(data, rng, labels):
     feature2 = rng.choice(eligible_features)
 
     # Sample a threshold from the feature distribution.
-    threshold1 = round(float(np.quantile(selected_objects[feature1], rng.uniform(0.1, 0.9))), 4)
+    increment = ROUNDING_INCREMENTS[feature1]
+    threshold1 = float(np.quantile(selected_objects[feature1], rng.uniform(0.1, 0.9)))
+    threshold1 = round(round(threshold1 / increment) * increment, 2)
 
     # Sample a threshold from the feature distribution.
-    threshold2 = round(float(np.quantile(selected_objects[feature2], rng.uniform(0.1, 0.9))), 4)
+    increment = ROUNDING_INCREMENTS[feature2]
+    threshold2 = float(np.quantile(selected_objects[feature2], rng.uniform(0.1, 0.9)))
+    threshold2 = round(round(threshold2 / increment) * increment, 2)
 
     # Question generation
     if selected_class is not None:

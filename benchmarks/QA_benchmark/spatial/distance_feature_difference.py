@@ -1,9 +1,10 @@
 """Feature difference for a closest or farthest cross-class pair
 
 Example question:
-What is the absolute difference in area of the glucagon and insulin objects whose centroids
-are closest by Euclidean distance? If tied, prefer the lowest glucagon ID, then the lowest
-insulin ID.
+The image is 5016 pixels wide and 5656 pixels high.
+What is the absolute difference in maximum intensity of the exocrine_granules and insulin
+objects whose centroids are farthest by Euclidean distance? If tied, prefer the lowest
+exocrine_granules ID, then the lowest insulin ID.
 
 Answer calculation:
 1. Calculate centroid distances between the two specified classes.
@@ -31,6 +32,8 @@ FEATURES = [
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     object_classes = sorted(data.object_class.unique())
 
     # Parameter sampling
@@ -92,7 +95,7 @@ def generate_question(data, rng, labels):
     methods.extend(difference_ops)
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": ["object_class", "object_id"] + CENTROID_COLUMNS + [feature],
         "operations": methods,

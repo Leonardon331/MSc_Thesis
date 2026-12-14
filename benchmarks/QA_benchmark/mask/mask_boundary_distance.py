@@ -1,7 +1,8 @@
 """Mask boundary distance
 
 Example question:
-What is the minimum Euclidean distance between the boundaries of masks 56 and 807?
+What is the median distance from each nucleic_acids mask to its nearest insulin mask, measured
+by the minimum Euclidean distance between their boundary pixels?
 
 Answer calculation:
 1. Extract mask boundary pixels using four-connected erosion.
@@ -61,8 +62,8 @@ def generate_question(data, rng, labels):
 
         # Question generation
         question = (
-            f"What is the {method} minimum Euclidean distance from each {class1} mask boundary "
-            f"to its nearest {class2} mask boundary?"
+            f"What is the {method} distance from each {class1} mask to its nearest {class2} "
+            f"mask, measured by the minimum Euclidean distance between their boundary pixels?"
         )
         values = pd.Series(distances, dtype=float)
 

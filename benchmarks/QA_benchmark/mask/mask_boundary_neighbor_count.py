@@ -1,7 +1,7 @@
 """Mask neighbors within a boundary distance
 
 Example question:
-How many other object masks are within 5.9 pixels of mask 473, measured by minimum Euclidean
+How many other object masks are within 6 pixels of mask 473, measured by minimum Euclidean
 distance between mask boundaries?
 
 Answer calculation:
@@ -60,7 +60,7 @@ def generate_question(data, rng, labels):
     )
 
     # Sample a search radius around the nearest-mask distance.
-    radius = round(nearest_distance * rng.uniform(0.5, 2), 2)
+    radius = max(1, round(nearest_distance * rng.uniform(0.5, 2)))
     source_box = boxes[anchor_id - 1]
     target_boxes = boxes[candidate_ids - 1]
     box_gaps = np.maximum(

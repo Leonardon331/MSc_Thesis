@@ -1,8 +1,8 @@
 """Boundary proximity or contact fraction
 
 Example question:
-What is the average percentage of boundary pixels touching other glucagon masks per
-exocrine_granules object?
+For exocrine_granules objects, what is the average percentage of mask boundary pixels
+touching other glucagon masks per object?
 
 Answer calculation:
 1. Extract the source mask's four-connected boundary pixels.
@@ -79,7 +79,7 @@ def generate_question(data, rng, labels):
             proximity_description = f"within {radius} pixels of another mask"
 
         question = (
-            "Which object class has the highest average percentage of boundary pixels "
+            "Which object class has the highest average percentage of mask boundary pixels "
             f"{proximity_description}?"
         )
 
@@ -160,7 +160,7 @@ def generate_question(data, rng, labels):
 
         # Question generation
         question = (
-            f"What percentage of the boundary pixels of object {source_id} are "
+            f"What percentage of the mask boundary pixels of object {source_id} are "
             f"{proximity_description}?"
         )
 
@@ -214,7 +214,7 @@ def generate_question(data, rng, labels):
         )
 
     # Summarize the per-object measurements for the selected question variant.
-    description = f"percentage of boundary pixels {proximity_description}"
+    description = f"percentage of mask boundary pixels {proximity_description}"
     columns_used = base_columns
     base_methods = methods
     parameters = dict(
@@ -228,7 +228,8 @@ def generate_question(data, rng, labels):
     if question_variant in {"average", "median"}:
         # Question generation
         question = (
-            f"What is the {question_variant} {description} per {selected_class} object?"
+            f"For {selected_class} objects, what is the {question_variant} percentage of "
+            f"mask boundary pixels {proximity_description} per object?"
         )
 
         # Answer generation
@@ -243,7 +244,7 @@ def generate_question(data, rng, labels):
         methods = [STAT_OPERATIONS[question_variant]]
     elif question_variant in {"list", "percentage"}:
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))), 4)
+        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))) / 5) * 5
 
         selected = values > threshold
         parameters["threshold"] = threshold
@@ -252,7 +253,7 @@ def generate_question(data, rng, labels):
             # Question generation
             question = (
                 f"Which {selected_class} objects have more than {threshold}% of their "
-                f"boundary pixels {proximity_description}? Return object IDs in ascending order."
+                f"mask boundary pixels {proximity_description}? Return object IDs in ascending order."
             )
 
             # Answer generation
@@ -263,7 +264,7 @@ def generate_question(data, rng, labels):
             # Question generation
             question = (
                 f"What percentage of {selected_class} objects have more than {threshold}% "
-                f"of their boundary pixels {proximity_description}?"
+                f"of their mask boundary pixels {proximity_description}?"
             )
 
             # Answer generation

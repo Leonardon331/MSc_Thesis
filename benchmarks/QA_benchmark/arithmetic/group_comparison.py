@@ -1,8 +1,8 @@
 """Comparison between class aggregates
 
 Example question:
-What is the absolute difference between the median of circle diameter for exocrine_granules and
-insulin objects? Use circles with the same area as each object.
+Which object classes account for a greater percentage of total object area than of total object
+count? Return class names in alphabetical order.
 
 Answer calculation:
 1. Calculate the requested feature aggregate for each class (derive morphology if needed).
@@ -78,7 +78,7 @@ def generate_question(data, rng, labels):
 
         # Question generation
         question = (
-            "Which object classes contribute a larger share of total segmented object "
+            "Which object classes account for a greater percentage of total object "
             "area than of total object count? Return class names in alphabetical order."
         )
 

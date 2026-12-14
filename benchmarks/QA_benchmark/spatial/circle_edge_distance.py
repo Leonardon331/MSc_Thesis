@@ -1,8 +1,9 @@
 """Circle edge distance
 
 Example question:
-Model objects as circles based on their areas. Overlapping circles have zero edge distance.
-What is the circle edge distance between objects 138 and 187?
+The image is 5016 pixels wide and 5656 pixels high.
+Model objects as circles based on their areas. Overlapping circles have zero edge distance. What
+is the distance between the circle edges of objects 468 and 848?
 
 Answer calculation:
 1. Calculate the radii of the two circles from their areas.
@@ -17,6 +18,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     # Select two objects and order their IDs consistently.
     row_indices = rng.sample(range(len(data)), 2)
@@ -28,7 +31,7 @@ def generate_question(data, rng, labels):
     question = (
         "Model objects as circles based on their areas. "
         "Overlapping circles have zero edge distance. "
-        f"What is the circle edge distance between objects {object1.object_id} and "
+        f"What is the distance between the circle edges of objects {object1.object_id} and "
         f"{object2.object_id}?"
     )
 
@@ -47,7 +50,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": ["object_id", "area"] + CENTROID_COLUMNS,
         "operations": [

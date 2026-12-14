@@ -1,8 +1,8 @@
 """Arithmetic between area-ranked objects
 
 Example question:
-What is the smallest angle between the major axes of the largest object by area and the
-smallest insulin object by area, in radians? Rank tied objects by ascending object ID.
+What is the smallest angle between the major axes of the smallest nucleic_acids object and the
+smallest pp_or_ghrelin object, in radians? Rank tied objects by ascending object ID.
 
 Answer calculation:
 1. Rank each specified population by area, breaking ties by object ID.
@@ -93,14 +93,14 @@ def generate_question(data, rng, labels):
     else:
         class1_text = ""
 
-    first_feature_text = f"the {feature} of the {direction1} {class1_text}object by area"
+    first_feature_text = f"the {feature} of the {direction1} {class1_text}object"
 
     if class2 is not None:
         class2_text = class2 + " "
     else:
         class2_text = ""
 
-    second_feature_text = f"the {feature} of the {direction2} {class2_text}object by area"
+    second_feature_text = f"the {feature} of the {direction2} {class2_text}object"
 
     if operation == "quotient":
         question_text = f"What is the ratio of {first_feature_text} to {second_feature_text}?"
@@ -120,8 +120,7 @@ def generate_question(data, rng, labels):
 
         question_text = (
             f"What is the smallest angle between the major axes of the {direction1} "
-            f"{class1_text}object by area and the {direction2} {class2_text}object by "
-            f"area, in radians?"
+            f"{class1_text}object and the {direction2} {class2_text}object, in radians?"
         )
 
     question = question_text

@@ -21,6 +21,12 @@ STAT_OPERATIONS = {
 FEATURES = ["circularity", "equivalent_diameter"]
 
 
+ROUNDING_INCREMENTS = {
+    "circularity": 0.05,
+    "equivalent_diameter": 5,
+}
+
+
 def generate_question(data, rng, labels):
     # Parameter sampling
     question_variant = rng.choice([
@@ -94,7 +100,9 @@ def generate_question(data, rng, labels):
 
         if question_variant == "filter":
             # Sample a threshold from the feature distribution.
-            threshold = round(float(np.quantile(selected_objects[feature], rng.uniform(0.1, 0.9))), 4)
+            increment = ROUNDING_INCREMENTS[feature]
+            threshold = float(np.quantile(selected_objects[feature], rng.uniform(0.1, 0.9)))
+            threshold = round(round(threshold / increment) * increment, 2)
 
             # Question generation
             if selected_class is not None:

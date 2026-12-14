@@ -2,8 +2,8 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-What is the median Euclidean distance between the centroids of all objects with centroids in
-the top-left quadrant, counting each distinct pair once?
+What is the sample variance of the Euclidean distances between nucleic_acids object centroids in
+the top-right quadrant? Count each distinct pair once.
 
 Answer calculation:
 1. Select objects in the specified population and quadrant, if any.
@@ -68,19 +68,18 @@ def generate_question(data, rng, labels):
     if quadrant is None:
         region_text = ""
     else:
-        region_text = f" with centroids in the {QUADRANT_NAMES[quadrant - 1]} quadrant"
+        region_text = f" in the {QUADRANT_NAMES[quadrant - 1]} quadrant"
 
     # Question generation
     question = (
-        f"What is the {method} Euclidean distance between the centroids of "
-        f"{selected_class or 'all'} objects{region_text}, counting each distinct pair once?"
+        f"What is the {method} of the Euclidean distances between "
+        f"{selected_class or 'all'} object centroids{region_text}? Count each distinct pair once."
     )
 
-    if quadrant is not None:
-        question = (
-            f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
-            + question
-        )
+    question = (
+        f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
+        + question
+    )
 
     # Answer generation
     pair_distances = pd.Series(pdist(selected_objects[CENTROID_COLUMNS]), dtype=float)

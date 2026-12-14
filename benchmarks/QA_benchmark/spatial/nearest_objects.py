@@ -1,8 +1,8 @@
 """Nearest objects or their mean feature
 
 Example question:
-Model objects as circles based on their areas. Overlapping circles have zero edge distance.
-Which 3 other objects are closest to object 820 by circle edge distance?
+The image is 5016 pixels wide and 5656 pixels high.
+Which 5 other nucleic_acids objects are closest to object 489 by Euclidean centroid distance?
 Return object IDs from nearest to farthest. Rank tied objects by ascending object ID.
 
 Answer calculation:
@@ -31,6 +31,8 @@ FEATURES = [
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     distance_type = rng.choice(["centroid", "edge"])
     question_variant = rng.choice(["ids", "mean"])
@@ -159,7 +161,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

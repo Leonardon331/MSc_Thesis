@@ -1,8 +1,9 @@
 """Local class composition
 
 Example question:
-Among all other objects whose centroids are within 205.28 pixels of the centroid of object 86,
-what percentage belong to insulin?
+The image is 5016 pixels wide and 5656 pixels high.
+Which object class is most common within a radius of 440 pixels around object 1113? Use
+centroid distances and exclude object 1113 itself. Break ties alphabetically.
 
 Answer calculation:
 1. Exclude the anchor and select objects within the stated centroid radius.
@@ -16,6 +17,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     object_classes = sorted(data.object_class.unique())
 
     # Parameter sampling
@@ -34,7 +37,7 @@ def generate_question(data, rng, labels):
     # Sample a radius from nearby object distances.
     nearby_distances = np.sort(distances)[:20]
 
-    radius = round(float(rng.choice(nearby_distances)), 2)
+    radius = max(10, round(float(rng.choice(nearby_distances)) / 10) * 10)
 
     neighbor_objects = other_objects[distances <= radius]
 
@@ -49,8 +52,9 @@ def generate_question(data, rng, labels):
 
         # Question generation
         question = (
-            f"Which object class is most frequent among other objects whose centroids lie within "
-            f"{radius} pixels of the centroid of object {anchor_object.object_id}?"
+            f"Which object class is most common within a radius of {radius} pixels around "
+            f"object {anchor_object.object_id}? Use centroid distances and exclude "
+            f"object {anchor_object.object_id} itself."
         )
 
         question += " Break ties alphabetically."
@@ -60,7 +64,7 @@ def generate_question(data, rng, labels):
 
         # Return the Q&A record
         return {
-            "text": question,
+            "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
             "answer": answer,
             "columns": columns_used,
             "operations": methods + ["group", "count", "argmax"],
@@ -75,8 +79,9 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        f"Among all other objects whose centroids are within {radius} pixels of the centroid of object "
-        f"{anchor_object.object_id}, what percentage belong to {selected_class}?"
+        f"What percentage of objects within a radius of {radius} pixels around "
+        f"object {anchor_object.object_id} belong to {selected_class}? "
+        f"Use centroid distances and exclude object {anchor_object.object_id} itself."
     )
 
     # Answer generation
@@ -84,7 +89,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods + ["comparison", "percentage"],

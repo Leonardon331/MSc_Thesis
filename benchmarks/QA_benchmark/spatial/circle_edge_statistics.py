@@ -2,9 +2,9 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Overlapping circles have zero edge distance.
-What is the average circle edge distance between distinct pairs of all objects with centroids
-in the top-left quadrant, counting each pair once?
+Model objects as circles based on their areas. Overlapping circles have zero edge distance. What
+is the minimum distance between circle edges for glucagon objects with centroids in the
+top-right quadrant? Count each distinct pair once.
 
 Answer calculation:
 1. Select the population and calculate circle radii from areas.
@@ -68,15 +68,14 @@ def generate_question(data, rng, labels):
     question = (
         "Model objects as circles based on their areas. "
         "Overlapping circles have zero edge distance. "
-        f"What is the {method} circle edge distance between distinct pairs of "
-        f"{selected_class or 'all'} objects{region_text}, counting each pair once?"
+        f"What is the {method} distance between circle edges for "
+        f"{selected_class or 'all'} objects{region_text}? Count each distinct pair once."
     )
 
-    if quadrant is not None:
-        question = (
-            f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
-            + question
-        )
+    question = (
+        f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
+        + question
+    )
 
     # Answer generation
     first_indices, second_indices = np.triu_indices(len(selected_objects), k=1)

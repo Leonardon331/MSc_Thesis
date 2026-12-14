@@ -2,9 +2,9 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Consider only objects with centroids in the bottom-left quadrant, modeled as circles based on
-their areas. What is the ID of the object with largest solidity among objects that overlap
-another circle in this scope? Return 0 if no object qualifies. Break ties by the lowest object
+Model objects as circles based on their areas. Consider only objects with centroids in the whole
+image. Among pp_or_ghrelin objects that do not overlap any other circle, which has the largest
+minimum intensity? Return its object ID, or 0 if none qualify. Break ties by the lowest object
 ID.
 
 Answer calculation:
@@ -74,22 +74,21 @@ def generate_question(data, rng, labels):
     if overlap:
         overlap_description = "overlap another circle"
     else:
-        overlap_description = "overlap no other circle"
+        overlap_description = "do not overlap any other circle"
 
     question = (
-        f"Consider only objects with centroids in {region_text}, modeled as circles based on their areas. What is the ID of the "
-        f"{selected_class_text}object with {direction} {feature} among objects that "
-        f"{overlap_description} in this scope? Return 0 if no object "
-        f"qualifies."
+        f"Model objects as circles based on their areas. Consider only objects with "
+        f"centroids in {region_text}. Among {selected_class_text}objects that "
+        f"{overlap_description}, which has the {direction} {feature}? "
+        f"Return its object ID, or 0 if none qualify."
     )
 
     question += " Break ties by the lowest object ID."
 
-    if quadrant is not None:
-        question = (
-            f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
-            + question
-        )
+    question = (
+        f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
+        + question
+    )
 
     # Answer generation
     # Two equivalent-area circles overlap if their center distance is less than the sum of radii.

@@ -1,8 +1,9 @@
 """Centroid distance between class-specific area extremes
 
 Example question:
-What is the Euclidean distance between the centroids of the largest glucagon object by area and
-the smallest insulin object by area? Rank tied objects by ascending object ID.
+The image is 5016 pixels wide and 5656 pixels high.
+What is the Euclidean distance between the centroids of the largest exocrine_granules object and
+the largest nucleic_acids object? Rank tied objects by ascending object ID.
 
 Answer calculation:
 1. Rank each specified class by area, breaking ties by ID.
@@ -16,6 +17,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     object_classes = sorted(data.object_class.unique())
 
@@ -48,8 +51,8 @@ def generate_question(data, rng, labels):
     # Question generation
     question = (
         f"What is the Euclidean distance between the centroids of the {direction1} "
-        f"{class1} object by area and "
-        f"the {direction2} {class2} object by area?"
+        f"{class1} object and "
+        f"the {direction2} {class2} object?"
     )
 
     question += " Rank tied objects by ascending object ID."
@@ -61,7 +64,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": ["area", "object_id", "object_class"] + CENTROID_COLUMNS,
         "operations": methods + ["euclidean_distance"],

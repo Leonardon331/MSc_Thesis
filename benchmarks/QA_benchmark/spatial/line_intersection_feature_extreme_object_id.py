@@ -1,10 +1,11 @@
 """Feature extreme among intersected circles
 
 Example question:
-Model all objects as circles based on their areas. What is the object ID with largest solidity
-among circles intersected by the line connecting the centroids of the largest object by area
-and the largest insulin object by area? Exclude the endpoint objects. Return 0 if none. Rank
-tied objects by ascending object ID.
+The image is 5016 pixels wide and 5656 pixels high.
+Model objects as circles based on their areas. Among the objects intersected by the line segment
+connecting the centroids of the smallest nucleic_acids object and the largest pp_or_ghrelin
+object, which has the largest solidity? Exclude both endpoint objects. Return its object ID, or
+0 if none qualify. Rank tied objects by ascending object ID.
 
 Answer calculation:
 1. Identify the two area-ranked endpoint objects.
@@ -32,6 +33,8 @@ FEATURES = [
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     direction = rng.choice(["smallest", "largest"])
     feature = rng.choice(FEATURES)
@@ -96,10 +99,11 @@ def generate_question(data, rng, labels):
         class2_text = ""
 
     question = (
-        f"Model all objects as circles based on their areas. What "
-        f"is the object ID with {direction} {feature} among circles intersected by the "
-        f"line connecting the centroids of the {direction1} {class1_text}object by area and "
-        f"the {direction2} {class2_text}object by area? Exclude the endpoint objects. Return 0 if none."
+        "Model objects as circles based on their areas. "
+        f"Among the objects intersected by the line segment connecting the centroids "
+        f"of the {direction1} {class1_text}object and the {direction2} {class2_text}object, "
+        f"which has the {direction} {feature}? Exclude both endpoint objects. "
+        "Return its object ID, or 0 if none qualify."
     )
 
     question += " Rank tied objects by ascending object ID."
@@ -128,7 +132,7 @@ def generate_question(data, rng, labels):
         columns_used.append("object_class")
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods + ["equivalent_circle", "line_intersection", "rank"],

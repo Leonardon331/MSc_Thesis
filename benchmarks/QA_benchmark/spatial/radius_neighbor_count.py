@@ -1,7 +1,9 @@
 """Neighbors within a centroid radius
 
 Example question:
-How many other objects have centroids within 91.6 pixels of object 52's centroid?
+The image is 5016 pixels wide and 5656 pixels high.
+Which other exocrine_granules objects are within a radius of 2760 pixels around object 382?
+Use centroid distances. Return object IDs in ascending order.
 
 Answer calculation:
 1. Select eligible objects other than the anchor.
@@ -15,6 +17,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     answer_format = rng.choice(["count", "list"])
 
@@ -39,7 +43,7 @@ def generate_question(data, rng, labels):
     # Sample a radius from nearby object distances.
     nearby_distances = np.sort(distances)[:20]
 
-    radius = round(float(rng.choice(nearby_distances)), 2)
+    radius = max(10, round(float(rng.choice(nearby_distances)) / 10) * 10)
 
     # Question generation
     if selected_class is not None:
@@ -48,8 +52,8 @@ def generate_question(data, rng, labels):
         selected_class_text = ""
 
     condition = (
-        f"other {selected_class_text}objects have centroids within {radius} pixels of object "
-        f"{anchor_object.object_id}'s centroid?"
+        f"other {selected_class_text}objects are within a radius of {radius} pixels "
+        f"around object {anchor_object.object_id}? Use centroid distances."
     )
 
     if answer_format == "list":
@@ -85,7 +89,7 @@ def generate_question(data, rng, labels):
 
     # Return the Q&A record
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

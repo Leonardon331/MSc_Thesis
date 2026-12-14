@@ -1,8 +1,9 @@
 """Population neighborhood statistics
 
 Example question:
-Which exocrine_granules object has the most other objects within 66.86 pixels (centroid
-distance)? Return its object ID. Rank tied objects by ascending object ID.
+The image is 5016 pixels wide and 5656 pixels high.
+Which object class has the highest average number of same-class neighbors within a radius of
+90 pixels? Use centroid distances and exclude self-comparisons. Break ties alphabetically.
 
 Answer calculation:
 1. Select source objects and eligible target objects.
@@ -27,6 +28,8 @@ FEATURES = ["area", "eccentricity", "solidity", "intensity_mean"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     local_centroid_spacing = cKDTree(data[CENTROID_COLUMNS]).query(data[CENTROID_COLUMNS], k=2)[0][
         :,
@@ -53,7 +56,8 @@ def generate_question(data, rng, labels):
     if not len(local_centroid_spacing):
         return None  # No positive local centroid spacing.
 
-    radius = round(float(rng.choice(local_centroid_spacing)) * rng.choice([1.5, 2, 3]), 2)
+    radius = float(rng.choice(local_centroid_spacing)) * rng.choice([1.5, 2, 3])
+    radius = max(10, round(radius / 10) * 10)
     base_columns = ["object_class", "object_id"] + CENTROID_COLUMNS
     methods = [
         "filter",
@@ -66,8 +70,8 @@ def generate_question(data, rng, labels):
     if question_variant == "class comparison":
         # Question generation
         question = (
-            f"Which object class has the highest average number of other same-class "
-            f"object centroids within {radius} pixels of each object centroid?"
+            f"Which object class has the highest average number of same-class neighbors "
+            f"within a radius of {radius} pixels? Use centroid distances and exclude self-comparisons."
         )
 
         question += " Break ties alphabetically."
@@ -88,7 +92,7 @@ def generate_question(data, rng, labels):
 
         # Return the Q&A record
         return {
-            "text": question,
+            "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
             "answer": answer,
             "columns": base_columns,
             "operations": ["group"] + methods[1:] + ["mean", "argmax"],
@@ -125,10 +129,10 @@ def generate_question(data, rng, labels):
 
     # Summarize the per-object measurements for the selected question variant.
     values = counts
-    description = f"other objects within {radius} pixels (centroid distance)"
+    description = f"other objects within a radius of {radius} pixels"
 
     if target_class is not None:
-        description = f"other {target_class} objects within {radius} pixels (centroid distance)"
+        description = f"other {target_class} objects within a radius of {radius} pixels"
     columns_used = base_columns
     base_methods = methods
     parameters = dict(
@@ -158,7 +162,7 @@ def generate_question(data, rng, labels):
         methods = [STAT_OPERATIONS[question_variant]]
     elif question_variant in {"list", "percentage"}:
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))), 4)
+        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))))
 
         selected = values > threshold
         parameters["threshold"] = threshold
@@ -236,13 +240,14 @@ def generate_question(data, rng, labels):
         parameters.update(feature=feature, correlation=method)
 
     # Complete the question.
+    question += " Use centroid distances."
     if question_variant in {"extreme", "ranked mean"}:
         question += " Rank tied objects by ascending object ID."
 
     # Return the Q&A record
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": base_methods + methods,

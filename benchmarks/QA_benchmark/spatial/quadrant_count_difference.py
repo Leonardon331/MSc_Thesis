@@ -2,8 +2,8 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-What is the absolute difference in the number of all object centroids in the bottom-left
-quadrant and insulin object centroids in the top-right quadrant?
+What is the absolute difference between the number of all object centroids in the bottom-right
+quadrant and the number of insulin object centroids in the top-left quadrant?
 
 Answer calculation:
 1. Assign centroids to quadrants.
@@ -36,9 +36,9 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        f"What is the absolute difference in the number of {(class1 or 'all')} "
-        f"object centroids in the {QUADRANT_NAMES[quadrant1 - 1]} quadrant and {(class2 or 'all')} object centroids in "
-        f"the {QUADRANT_NAMES[quadrant2 - 1]} quadrant?"
+        f"What is the absolute difference between the number of {(class1 or 'all')} "
+        f"object centroids in the {QUADRANT_NAMES[quadrant1 - 1]} quadrant and the number of "
+        f"{(class2 or 'all')} object centroids in the {QUADRANT_NAMES[quadrant2 - 1]} quadrant?"
     )
 
     question = (

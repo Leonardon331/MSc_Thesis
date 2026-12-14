@@ -1,7 +1,7 @@
 """Percentage of a mask in a quadrant
 
 Example question:
-What percentage of mask 32 pixels lie in the top-left quadrant?
+What percentage of the pixels of mask 1029 lie in the bottom-left quadrant?
 
 Answer calculation:
 1. Count the selected mask's pixels within the requested quadrant.
@@ -27,7 +27,7 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        f"What percentage of mask {object_id} pixels lie in the {QUADRANT_NAMES[quadrant - 1]} quadrant?"
+        f"What percentage of the pixels of mask {object_id} lie in the {QUADRANT_NAMES[quadrant - 1]} quadrant?"
     )
 
     # Answer generation

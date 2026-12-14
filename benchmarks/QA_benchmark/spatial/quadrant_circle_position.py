@@ -2,8 +2,8 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model each object as a circle based on its area. How many circles are intersecting the
-bottom-right quadrant?
+Model each object as a circle based on its area. How many pp_or_ghrelin circles lie partially
+inside the top-left quadrant?
 
 Answer calculation:
 1. Calculate circle radii from areas for the selected population.
@@ -41,9 +41,17 @@ def generate_question(data, rng, labels):
     else:
         selected_class_text = ""
 
+    if position == "fully contained in":
+        position_text = "lie fully inside"
+    elif position.startswith("partly"):
+        position_text = "lie partially inside"
+    else:
+        position_text = "intersect"
+
     question = (
-        f"Model each object as a circle based on its area. How "
-        f"many {selected_class_text}circles are {position} the {QUADRANT_NAMES[quadrant - 1]} quadrant?"
+        "Model each object as a circle based on its area. "
+        f"How many {selected_class_text}circles {position_text} "
+        f"the {QUADRANT_NAMES[quadrant - 1]} quadrant?"
     )
 
     question = (

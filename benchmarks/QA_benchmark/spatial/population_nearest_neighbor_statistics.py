@@ -1,8 +1,11 @@
 """Population nearest-neighbor statistics
 
 Example question:
-For glucagon objects, what is the average Euclidean centroid distance to the nearest other
-object in pixels?
+The image is 5016 pixels wide and 5656 pixels high.
+What is the average of the smallest angles between the major axis of each insulin object and
+that of its nearest other insulin object, in radians? Use Euclidean centroid distances and only
+objects with eccentricity of at least 0.6 in both populations. Break nearest-neighbor ties by
+the lowest object ID.
 
 Answer calculation:
 1. Select source objects and eligible neighbors, excluding each source itself.
@@ -26,6 +29,8 @@ FEATURES = ["area", "eccentricity", "solidity", "intensity_mean"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     object_classes = sorted(data.object_class.unique())
 
     # Parameter sampling
@@ -63,8 +68,8 @@ def generate_question(data, rng, labels):
     if question_variant == "class comparison":
         # Question generation
         question = (
-            f"Which object class has the smallest average within-class nearest-neighbor "
-            f"{metric}? Exclude self-comparisons and classes with fewer than two objects."
+            f"Which object class has the lowest average distance to the nearest other object "
+            f"of the same class? Use {metric}s and exclude classes with fewer than two objects."
         )
 
         if distance_type == "edge":
@@ -93,7 +98,7 @@ def generate_question(data, rng, labels):
 
         # Return the Q&A record
         return {
-            "text": question,
+            "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
             "answer": answer,
             "columns": base_columns,
             "operations": ["group"] + methods[1:] + ["mean", "argmin"],
@@ -154,10 +159,10 @@ def generate_question(data, rng, labels):
 
         # Question generation
         question = (
-            f"What is the average smallest angle, in radians, between the major axis of "
-            f"each {selected_class} object and its {neighbor} by Euclidean centroid "
-            f"distance? Include only objects with eccentricity at "
-            f"least {threshold} in both populations."
+            f"What is the average of the smallest angles between the major axis of each "
+            f"{selected_class} object and that of its {neighbor}, in radians? "
+            f"Use Euclidean centroid distances and only objects with eccentricity "
+            f"of at least {threshold} in both populations."
         )
 
         question += " Break nearest-neighbor ties by the lowest object ID."
@@ -167,7 +172,7 @@ def generate_question(data, rng, labels):
 
         # Return the Q&A record
         return {
-            "text": question,
+            "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
             "answer": answer,
             "columns": (
                 ["object_class", "object_id"] + CENTROID_COLUMNS
@@ -193,7 +198,7 @@ def generate_question(data, rng, labels):
 
     # Summarize the per-object measurements for the selected question variant.
     values = distances
-    description = f"{metric} to the {neighbor}"
+    description = f"distance to the {neighbor}"
     columns_used = base_columns
     base_methods = methods
     parameters = dict(
@@ -223,7 +228,8 @@ def generate_question(data, rng, labels):
         methods = [STAT_OPERATIONS[question_variant]]
     elif question_variant in {"list", "percentage"}:
         # Sample a threshold from the feature distribution.
-        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))), 4)
+        increment = 10 if distance_type == "centroid" else 1
+        threshold = round(float(np.quantile(values, rng.uniform(0.1, 0.9))) / increment) * increment
 
         selected = values > threshold
         parameters["threshold"] = threshold
@@ -301,6 +307,7 @@ def generate_question(data, rng, labels):
         parameters.update(feature=feature, correlation=method)
 
     # Complete the question.
+    question += f" Use {metric}s."
     if distance_type == "edge":
         question = (
             "Model objects as circles based on their areas. "
@@ -314,7 +321,7 @@ def generate_question(data, rng, labels):
     # Return the Q&A record
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": base_methods + methods,

@@ -7,7 +7,7 @@ class_sample = df.groupby("object_class").sample(n=1, random_state=42)
 
 # Randomly select remaining rows without replacement
 remaining_rows = df.drop(class_sample.index)
-n_remaining = 50 - len(class_sample)
+n_remaining = 15 - len(class_sample)
 remaining_sample = remaining_rows.sample(n=n_remaining, random_state=42)
 
 # Combine and shuffle the selected rows

@@ -1,8 +1,9 @@
 """Local feature aggregation
 
 Example question:
-What is the median perimeter of other all objects whose centroids lie within 91.6 pixels of
-the centroid of object 52?
+The image is 5016 pixels wide and 5656 pixels high.
+What is the median mean intensity of exocrine_granules objects within a radius of 80 pixels
+around object 658? Use centroid distances and exclude object 658 itself.
 
 Answer calculation:
 1. Select eligible objects other than the anchor.
@@ -35,6 +36,8 @@ FEATURES = [
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     method = rng.choice(["total", "average", "median"])
 
@@ -64,15 +67,15 @@ def generate_question(data, rng, labels):
     # Sample a radius from nearby object distances.
     nearby_distances = np.sort(distances)[:20]
 
-    radius = round(float(rng.choice(nearby_distances)), 2)
+    radius = max(10, round(float(rng.choice(nearby_distances)) / 10) * 10)
 
     neighbor_objects = other_objects[distances <= radius]
 
     # Question generation
     question = (
-        f"What is the {method} {feature} of other {(selected_class or 'all')} objects whose "
-        f"centroids lie within "
-        f"{radius} pixels of the centroid of object {anchor_object.object_id}?"
+        f"What is the {method} {feature} of {selected_class or 'all'} objects within "
+        f"a radius of {radius} pixels around object {anchor_object.object_id}? "
+        f"Use centroid distances and exclude object {anchor_object.object_id} itself."
     )
 
     # Answer generation
@@ -104,7 +107,7 @@ def generate_question(data, rng, labels):
     methods.extend(["filter", "euclidean_distance", "filter", STAT_OPERATIONS[method]])
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

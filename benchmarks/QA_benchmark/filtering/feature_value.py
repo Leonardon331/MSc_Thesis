@@ -27,6 +27,22 @@ FEATURES = [
 ]
 
 
+ROUNDING_INCREMENTS = {
+    "centroid_x": 100,
+    "centroid_y": 100,
+    "area": 100,
+    "perimeter": 10,
+    "eccentricity": 0.05,
+    "solidity": 0.01,
+    "orientation": 0.1,
+    "intensity_mean": 5,
+    "intensity_median": 5,
+    "intensity_std": 1,
+    "intensity_min": 5,
+    "intensity_max": 5,
+}
+
+
 def generate_question(data, rng, labels):
     # Parameter sampling
     answer_format = rng.choice(["count", "list"])
@@ -39,7 +55,9 @@ def generate_question(data, rng, labels):
         comparison = rng.choice(["<", ">"])
 
         # Sample a threshold from the feature distribution.
-        comparison_value = round(float(np.quantile(data[feature], rng.uniform(0.1, 0.9))), 4)
+        increment = ROUNDING_INCREMENTS[feature]
+        comparison_value = float(np.quantile(data[feature], rng.uniform(0.1, 0.9)))
+        comparison_value = round(round(comparison_value / increment) * increment, 2)
 
     # Question generation
     if comparison == "==":

@@ -1,8 +1,8 @@
 """Nearest centroid distance
 
 Example question:
-What is the Euclidean centroid distance from object ID 210 to its nearest other object among
-all objects?
+The image is 5016 pixels wide and 5656 pixels high.
+What is the Euclidean centroid distance from object 968 to its nearest other object?
 
 Answer calculation:
 1. Select eligible objects other than the anchor.
@@ -16,6 +16,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     anchor_object = data.iloc[rng.randrange(len(data))]
 
@@ -29,9 +31,14 @@ def generate_question(data, rng, labels):
     other_objects = selected_objects[selected_objects.object_id != anchor_object.object_id]
 
     # Question generation
+    if selected_class is not None:
+        selected_class_text = selected_class + " "
+    else:
+        selected_class_text = ""
+
     question = (
-        f"What is the Euclidean centroid distance from object ID {anchor_object.object_id} to its nearest "
-        f"other object among {(selected_class or 'all')} objects?"
+        f"What is the Euclidean centroid distance from object {anchor_object.object_id} "
+        f"to its nearest other {selected_class_text}object?"
     )
 
     # Answer generation
@@ -62,7 +69,7 @@ def generate_question(data, rng, labels):
     methods.extend(["filter", "euclidean_distance", "min"])
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,

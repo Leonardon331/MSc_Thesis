@@ -2,8 +2,8 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Consider only objects with centroids in the bottom-left quadrant. Model objects as circles
-based on their areas. How many objects overlap at least one other circle in this scope?
+Model objects as circles based on their areas. Consider only objects with centroids in the
+bottom-left quadrant. How many exocrine_granules objects do not overlap any other circle?
 
 Answer calculation:
 1. Select the objects in the requested region and calculate circle radii.
@@ -58,19 +58,18 @@ def generate_question(data, rng, labels):
     if overlap:
         overlap_description = "overlap at least one other circle"
     else:
-        overlap_description = "overlap no other circle"
+        overlap_description = "do not overlap any other circle"
 
     question = (
-        f"Consider only objects with centroids in {region_text}. Model objects as "
-        f"circles based on their areas. How many "
-        f"{selected_class_text}objects {overlap_description} in this scope?"
+        f"Model objects as circles based on their areas. Consider only objects with "
+        f"centroids in {region_text}. How many {selected_class_text}objects "
+        f"{overlap_description}?"
     )
 
-    if quadrant is not None:
-        question = (
-            f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
-            + question
-        )
+    question = (
+        f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. "
+        + question
+    )
 
     # Answer generation
     # Two equivalent-area circles overlap if their center distance is less than the sum of radii.

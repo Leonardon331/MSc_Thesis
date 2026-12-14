@@ -1,7 +1,8 @@
 """Masks intersected by a centroid line
 
 Example question:
-How many other object masks intersect the line connecting the centroids of objects 52 and 564?
+Which other object masks intersect the line segment connecting the centroids of objects 591 and
+1015? Return object IDs in ascending order.
 
 Answer calculation:
 1. Round endpoint centroids to pixel coordinates, halves up.
@@ -29,7 +30,7 @@ def generate_question(data, rng, labels):
     object_id2 = int(object2.object_id)
     # Describe the selection.
     condition = (
-        f"other object masks intersect the line connecting the centroids "
+        f"other object masks intersect the line segment connecting the centroids "
         f"of objects {object_id1} and {object_id2}?"
     )
 

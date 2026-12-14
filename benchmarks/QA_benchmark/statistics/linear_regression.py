@@ -1,8 +1,8 @@
 """Linear regression
 
 Example question:
-Fit a linear regression predicting perimeter from solidity for glucagon objects. What is the
-fitted slope?
+What is the slope of the linear regression predicting minimum intensity from median intensity
+for glucagon objects?
 
 Answer calculation:
 1. Select the specified population and predictor/response features.
@@ -24,6 +24,19 @@ FEATURES = [
     "intensity_min",
     "intensity_max",
 ]
+
+
+ROUNDING_INCREMENTS = {
+    "area": 100,
+    "perimeter": 10,
+    "eccentricity": 0.05,
+    "solidity": 0.01,
+    "intensity_mean": 5,
+    "intensity_median": 5,
+    "intensity_std": 1,
+    "intensity_min": 5,
+    "intensity_max": 5,
+}
 
 
 def generate_question(data, rng, labels):
@@ -54,16 +67,19 @@ def generate_question(data, rng, labels):
         return None  # R-squared is undefined for a constant response.
 
     # Question generation
-    question = (
-        f"Fit a linear regression predicting {y_feature} from {x_feature} for "
-        f"{(selected_class or 'all')} objects. "
-    )
-
     if question_variant == "prediction":
-        prediction_value = float(f"{selected_objects[x_feature].median():.6g}")
-        question += f"What is the predicted {y_feature} at {x_feature} = {prediction_value}?"
+        increment = ROUNDING_INCREMENTS[x_feature]
+        prediction_value = float(selected_objects[x_feature].median())
+        prediction_value = round(round(prediction_value / increment) * increment, 2)
+        question = (
+            f"For {selected_class or 'all'} objects, what is the predicted {y_feature} "
+            f"at {x_feature} = {prediction_value}, using linear regression?"
+        )
     else:
-        question += f"What is the fitted {question_variant}?"
+        question = (
+            f"What is the {question_variant} of the linear regression predicting "
+            f"{y_feature} from {x_feature} for {selected_class or 'all'} objects?"
+        )
 
     # Answer generation
     regression = linregress(selected_objects[x_feature], selected_objects[y_feature])

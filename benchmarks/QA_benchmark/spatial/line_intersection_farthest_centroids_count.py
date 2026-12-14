@@ -1,9 +1,10 @@
 """Circles intersected between farthest centroids
 
 Example question:
-Model objects as circles based on their areas. How many circles does the line connecting the
-centroids of the two farthest apart glucagon objects (by centroid distance) intersect? Exclude
-the endpoint objects. If distances tie, choose the pair with the lowest smaller ID, then the
+The image is 5016 pixels wide and 5656 pixels high.
+Model objects as circles based on their areas. How many pp_or_ghrelin circles does the line
+segment between the two farthest-apart exocrine_granules object centroids intersect? Exclude
+both endpoint objects. If distances tie, choose the pair with the lowest smaller ID, then the
 lowest larger ID.
 
 Answer calculation:
@@ -20,6 +21,8 @@ CENTROID_COLUMNS = ["centroid_x", "centroid_y"]
 
 
 def generate_question(data, rng, labels):
+    HEIGHT, WIDTH = labels.shape
+
     # Parameter sampling
     # Choose one class, or use all objects.
     selected_class = rng.choice(sorted(data.object_class.unique()) + [None])
@@ -53,10 +56,16 @@ def generate_question(data, rng, labels):
     else:
         target_text = ""
 
+    if selected_class is not None:
+        selected_class_text = selected_class + " "
+    else:
+        selected_class_text = ""
+
     question = (
-        f"Model objects as circles based on their areas. How many "
-        f"{target_text}circles does the line connecting the centroids of the two farthest "
-        f"apart {selected_class or 'all'} objects (by centroid distance) intersect? Exclude the endpoint objects."
+        "Model objects as circles based on their areas. "
+        f"How many {target_text}circles does the line segment between the two "
+        f"farthest-apart {selected_class_text}object centroids intersect? "
+        "Exclude both endpoint objects."
     )
 
     question += " If distances tie, choose the pair with the lowest smaller ID, then the lowest larger ID."
@@ -93,7 +102,7 @@ def generate_question(data, rng, labels):
     methods.extend(["equivalent_circle", "line_intersection", "count"])
 
     return {
-        "text": question,
+        "text": f"The image is {WIDTH} pixels wide and {HEIGHT} pixels high. " + question,
         "answer": answer,
         "columns": columns_used,
         "operations": methods,
