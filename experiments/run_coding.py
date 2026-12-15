@@ -48,4 +48,21 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    state = subprocess.check_output(
+        ["podman", "machine", "inspect", "--format", "{{.State}}"],
+        text=True,
+    ).strip()
+
+    if state not in ("running", "stopped"):
+        raise RuntimeError(f"Unexpected Podman machine state: {state}")
+
+    started_here = state == "stopped"
+
+    if started_here:
+        subprocess.run(["podman", "machine", "start"], check=True)
+
+    try:
+        main()
+    finally:
+        if started_here:
+            subprocess.run(["podman", "machine", "stop"])
