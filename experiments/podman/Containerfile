@@ -1,0 +1,17 @@
+FROM docker.io/library/python:3.12.10-slim
+
+RUN pip install --no-cache-dir \
+    "pydantic-ai==2.80.0" \
+    "pydantic-ai-harness[ipython]==0.80.0" \
+    "ipykernel==7.3.0" \
+    "pandas==3.1.1" \
+    "numpy==2.5.3" \
+    "ollama==0.6.3" \
+    "mlflow==3.18.0" \
+    && pip check
+
+ENV HOME=/tmp \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+USER 1000:1000

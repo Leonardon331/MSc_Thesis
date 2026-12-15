@@ -1,8 +1,22 @@
 # Virtual environment
 .venv/
 
+# Python cache
+__pycache__/
+*.pyc
+
 # Raw project data
 /project_data/Ahmad Data/
 
 # MLflow experiment tracking
 /experiments/.mlflow/
+/experiments/.mlflow_coding/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db

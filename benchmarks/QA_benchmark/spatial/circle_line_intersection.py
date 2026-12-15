@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model insulin objects as circles based on their areas. How many circles does the line segment
+Assume each object is a circle with its original area. How many insulin circles does the line segment
 connecting the centroids of the smallest glucagon object and the smallest pp_or_ghrelin object
 intersect? Exclude the endpoint objects. Rank tied objects by ascending object ID.
 
@@ -89,7 +89,8 @@ def generate_question(data, rng, labels):
         class2_text = ""
 
     question = (
-        f"Model {selected_class or 'all'} objects as circles based on their areas. How many circles does the "
+        "Assume each object is a circle with its original area. "
+        f"How many {selected_class + ' ' if selected_class is not None else ''}circles does the "
         f"line segment connecting the centroids of the {direction1} {class1_text}object and the {direction2} "
         f"{class2_text}object intersect? Exclude the endpoint objects."
     )

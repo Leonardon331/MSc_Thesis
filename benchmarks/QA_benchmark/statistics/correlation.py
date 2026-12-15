@@ -24,8 +24,7 @@ FEATURES = [
     "intensity_std",
     "intensity_min",
     "intensity_max",
-    "circularity",
-    "equivalent_diameter",
+    "diameter",
 ]
 
 
@@ -38,7 +37,7 @@ def generate_question(data, rng, labels):
         eligible_features = []
 
         for candidate_feature in FEATURES:
-            if candidate_feature not in ["circularity", "equivalent_diameter"]:
+            if candidate_feature != "diameter":
                 eligible_features.append(candidate_feature)
 
         feature = rng.choice(eligible_features)
@@ -49,12 +48,7 @@ def generate_question(data, rng, labels):
     feature_columns = [feature]
     feature_methods = []
 
-    if feature == "circularity":
-        data = data.copy()
-        data[feature] = 4 * np.pi * data["area"] / data["perimeter"]**2
-        feature_columns = ["area", "perimeter"]
-        feature_methods = ["multiply", "power", "divide"]
-    elif feature == "equivalent_diameter":
+    if feature == "diameter":
         data = data.copy()
         data[feature] = 2 * np.sqrt(data["area"] / np.pi)
         feature_columns = ["area"]
@@ -71,7 +65,7 @@ def generate_question(data, rng, labels):
         eligible_features = []
 
         for candidate_feature in FEATURES:
-            if candidate_feature not in [feature, "circularity", "equivalent_diameter"]:
+            if candidate_feature not in [feature, "diameter"]:
                 eligible_features.append(candidate_feature)
 
         candidates = sorted(eligible_features)
@@ -127,7 +121,7 @@ def generate_question(data, rng, labels):
     eligible_features = []
 
     for candidate_feature in FEATURES:
-        if candidate_feature not in [feature, "circularity", "equivalent_diameter"]:
+        if candidate_feature not in [feature, "diameter"]:
             eligible_features.append(candidate_feature)
 
     other_feature = rng.choice(eligible_features)
@@ -139,8 +133,8 @@ def generate_question(data, rng, labels):
         f"{(selected_class or 'all')} objects?"
     )
 
-    if feature == "equivalent_diameter":
-        question += " Use circles with the same area as each object."
+    if feature == "diameter":
+        question += " Assume each object is a circle with its original area."
 
     # Answer generation
     answer = selected_objects[feature1].corr(selected_objects[feature2], method=method)

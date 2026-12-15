@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Overlapping circles have zero edge distance. What
+Assume each object is a circle with its original area. Overlapping circles have zero edge distance. What
 is the minimum distance between circle edges for glucagon objects with centroids in the
 top-right quadrant? Count each distinct pair once.
 
@@ -66,7 +66,7 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        "Model objects as circles based on their areas. "
+        "Assume each object is a circle with its original area. "
         "Overlapping circles have zero edge distance. "
         f"What is the {method} distance between circle edges for "
         f"{selected_class or 'all'} objects{region_text}? Count each distinct pair once."

@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Overlapping circles have zero edge distance. What
+Assume each object is a circle with its original area. Overlapping circles have zero edge distance. What
 is the distance between the circle edges of objects 468 and 848?
 
 Answer calculation:
@@ -29,7 +29,7 @@ def generate_question(data, rng, labels):
 
     # Question generation
     question = (
-        "Model objects as circles based on their areas. "
+        "Assume each object is a circle with its original area. "
         "Overlapping circles have zero edge distance. "
         f"What is the distance between the circle edges of objects {object1.object_id} and "
         f"{object2.object_id}?"

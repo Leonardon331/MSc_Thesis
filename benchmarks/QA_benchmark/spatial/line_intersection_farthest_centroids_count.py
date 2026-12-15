@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. How many pp_or_ghrelin circles does the line
+Assume each object is a circle with its original area. How many pp_or_ghrelin circles does the line
 segment between the two farthest-apart exocrine_granules object centroids intersect? Exclude
 both endpoint objects. If distances tie, choose the pair with the lowest smaller ID, then the
 lowest larger ID.
@@ -62,7 +62,7 @@ def generate_question(data, rng, labels):
         selected_class_text = ""
 
     question = (
-        "Model objects as circles based on their areas. "
+        "Assume each object is a circle with its original area. "
         f"How many {target_text}circles does the line segment between the two "
         f"farthest-apart {selected_class_text}object centroids intersect? "
         "Exclude both endpoint objects."

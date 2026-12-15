@@ -74,7 +74,7 @@ def generate_question(data, rng, labels):
 
         if distance_type == "edge":
             question = (
-                "Model objects as circles based on their areas. "
+                "Assume each object is a circle with its original area. "
                 "Overlapping circles have zero edge distance. "
                 + question
             )
@@ -310,7 +310,7 @@ def generate_question(data, rng, labels):
     question += f" Use {metric}s."
     if distance_type == "edge":
         question = (
-            "Model objects as circles based on their areas. "
+            "Assume each object is a circle with its original area. "
             "Overlapping circles have zero edge distance. "
             + question
         )

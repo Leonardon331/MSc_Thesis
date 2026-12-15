@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Consider only objects with centroids in the whole
+Assume each object is a circle with its original area. Consider only objects with centroids in the whole
 image. Among pp_or_ghrelin objects that do not overlap any other circle, which has the largest
 minimum intensity? Return its object ID, or 0 if none qualify. Break ties by the lowest object
 ID.
@@ -77,7 +77,7 @@ def generate_question(data, rng, labels):
         overlap_description = "do not overlap any other circle"
 
     question = (
-        f"Model objects as circles based on their areas. Consider only objects with "
+        f"Assume each object is a circle with its original area. Consider only objects with "
         f"centroids in {region_text}. Among {selected_class_text}objects that "
         f"{overlap_description}, which has the {direction} {feature}? "
         f"Return its object ID, or 0 if none qualify."

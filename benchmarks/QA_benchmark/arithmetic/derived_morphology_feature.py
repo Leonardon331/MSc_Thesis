@@ -1,11 +1,10 @@
 """Derived morphology features
 
 Example question:
-What is the average circle diameter of all objects? Use circles with the same area as each
-object.
+What is the average diameter of all objects? Assume each object is a circle with its original area.
 
 Answer calculation:
-1. Calculate circularity (4 * pi * area / perimeter**2) or circle diameter (2 * sqrt(area / pi)).
+1. Calculate diameter (2 * sqrt(area / pi)).
 2. Select the requested objects, class or highest-intensity objects.
 3. Return values in object order, summaries, ascending IDs or the highest-mean class.
 """
@@ -16,14 +15,6 @@ import pandas as pd
 STAT_OPERATIONS = {
     "average": "mean",
     "median": "median",
-}
-
-FEATURES = ["circularity", "equivalent_diameter"]
-
-
-ROUNDING_INCREMENTS = {
-    "circularity": 0.05,
-    "equivalent_diameter": 5,
 }
 
 
@@ -38,22 +29,13 @@ def generate_question(data, rng, labels):
         "class comparison",
         "ranked mean",
     ])
-    feature = rng.choice(FEATURES)
+    feature = "diameter"
 
-    # Calculate a derived feature only when selected, without changing the input table.
-    feature_columns = [feature]
-    feature_methods = []
-
-    if feature == "circularity":
-        data = data.copy()
-        data[feature] = 4 * np.pi * data["area"] / data["perimeter"]**2
-        feature_columns = ["area", "perimeter"]
-        feature_methods = ["multiply", "power", "divide"]
-    elif feature == "equivalent_diameter":
-        data = data.copy()
-        data[feature] = 2 * np.sqrt(data["area"] / np.pi)
-        feature_columns = ["area"]
-        feature_methods = ["divide", "sqrt", "multiply"]
+    # Calculate diameter without changing the input table.
+    data = data.copy()
+    data[feature] = 2 * np.sqrt(data["area"] / np.pi)
+    feature_columns = ["area"]
+    feature_methods = ["divide", "sqrt", "multiply"]
 
     if question_variant == "class comparison":
         # Question generation
@@ -62,8 +44,7 @@ def generate_question(data, rng, labels):
         )
 
         question += " Break ties alphabetically."
-        if feature == "equivalent_diameter":
-            question += " Use circles with the same area as each object."
+        question += " Assume each object is a circle with its original area."
 
         # Answer generation
         values = data.groupby("object_class", sort=True)[feature].mean()
@@ -100,7 +81,7 @@ def generate_question(data, rng, labels):
 
         if question_variant == "filter":
             # Sample a threshold from the feature distribution.
-            increment = ROUNDING_INCREMENTS[feature]
+            increment = 5
             threshold = float(np.quantile(selected_objects[feature], rng.uniform(0.1, 0.9)))
             threshold = round(round(threshold / increment) * increment, 2)
 
@@ -115,8 +96,7 @@ def generate_question(data, rng, labels):
                 + " Return object IDs in ascending order."
             )
 
-            if feature == "equivalent_diameter":
-                question += " Use circles with the same area as each object."
+            question += " Assume each object is a circle with its original area."
 
             # Answer generation
             selected_ids = selected_objects.loc[selected_objects[feature] < threshold, "object_id"]
@@ -157,8 +137,7 @@ def generate_question(data, rng, labels):
             )
 
             question += " Rank tied objects by ascending object ID."
-            if feature == "equivalent_diameter":
-                question += " Use circles with the same area as each object."
+            question += " Assume each object is a circle with its original area."
 
             # Answer generation
             top_objects = selected_objects.sort_values(
@@ -189,8 +168,7 @@ def generate_question(data, rng, labels):
             f"objects?"
         )
 
-        if feature == "equivalent_diameter":
-            question += " Use circles with the same area as each object."
+        question += " Assume each object is a circle with its original area."
         values = pd.Series(selected_objects[feature], dtype=float)
 
         if question_variant == "average":
@@ -242,8 +220,7 @@ def generate_question(data, rng, labels):
         answer = values.tolist()
         parameters = {"object_ids": objects.object_id.astype(int).tolist(), "feature": feature}
 
-    if feature == "equivalent_diameter":
-        question_text += " Use circles with the same area as each object."
+    question_text += " Assume each object is a circle with its original area."
 
     # Return the Q&A record
 

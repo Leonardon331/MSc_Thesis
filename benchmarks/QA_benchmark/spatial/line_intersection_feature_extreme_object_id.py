@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Among the objects intersected by the line segment
+Assume each object is a circle with its original area. Among the objects intersected by the line segment
 connecting the centroids of the smallest nucleic_acids object and the largest pp_or_ghrelin
 object, which has the largest solidity? Exclude both endpoint objects. Return its object ID, or
 0 if none qualify. Rank tied objects by ascending object ID.
@@ -99,7 +99,7 @@ def generate_question(data, rng, labels):
         class2_text = ""
 
     question = (
-        "Model objects as circles based on their areas. "
+        "Assume each object is a circle with its original area. "
         f"Among the objects intersected by the line segment connecting the centroids "
         f"of the {direction1} {class1_text}object and the {direction2} {class2_text}object, "
         f"which has the {direction} {feature}? Exclude both endpoint objects. "

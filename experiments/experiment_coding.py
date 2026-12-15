@@ -1,7 +1,7 @@
 """Run one agent experiment; save CSV results and MLflow traces.
 
 MLflow UI (from MSc_Thesis/):
-    Terminal: uv run mlflow ui --backend-store-uri "sqlite:///experiments/.mlflow/mlflow.db"
+    Terminal: uv run mlflow ui --backend-store-uri "sqlite:///experiments/.mlflow_coding/mlflow.db"
     Browser: http://127.0.0.1:5000
 """
 
@@ -11,10 +11,11 @@ import hashlib
 import json
 import logging
 import os
-import subprocess
+import shutil
 import time
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import mlflow
 import mlflow.pydantic_ai
@@ -23,31 +24,39 @@ import pandas as pd
 from pydantic_ai import Agent, capture_run_messages
 from pydantic_ai.messages import ModelResponse, RetryFeedbackPart, ToolReturnPart
 from pydantic_ai.usage import RunUsage
+from pydantic_ai_harness import IPythonCodeMode
+from pydantic_ai_harness.ipython_code_mode import IPythonKernel
 
 # 1. EXPERIMENT SETTINGS
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent
-QUESTIONS_FILE = PROJECT_ROOT / "benchmarks" / "QA_ahmad08_benchmark.csv"
-DATA_FILE = PROJECT_ROOT / "project_data" / "Tile_08" / "Tile_08_object_features.csv"
+QUESTIONS_FILE = PROJECT_ROOT / "benchmarks" / "QA_benchmark_baseline_no_mask.csv"
+DATA_FILE = PROJECT_ROOT / "project_data" / "stitched" / "object_features.csv"
 
-AGENT_DESIGN = "baseline_agent"
-BASE_MODEL = "gemma4:e2b-it-qat"  # Use an explicit Ollama model:tag
+AGENT_DESIGN = "coding_agent"
+BASE_MODEL = "gemma4:12b-mlx"  # Use an explicit Ollama model:tag
 CONTEXT_WINDOW_TOKENS = 30000  # None = Ollama default
 SETTINGS = {"temperature": 0.0, "seed": 42, "thinking": True}  # {} = defaults
 RETRIES = {}  # Optional: {"output": 1, "tools": 1}
 TIMEOUT = 300  # None = no question timeout
-QUESTION_LIMIT = 3  # None = all questions
-os.environ.setdefault("OLLAMA_BASE_URL", "http://localhost:11434/v1")
+CELL_TIMEOUT = 180  # Seconds per generated code call
+CODE_RETRIES = 10
+QUESTION_LIMIT = None  # None = all questions
+os.environ.setdefault("OLLAMA_BASE_URL", "http://host.containers.internal:11434/v1")
 
 MODEL_NAME = (f"{BASE_MODEL}-ctx{CONTEXT_WINDOW_TOKENS}"
               if CONTEXT_WINDOW_TOKENS is not None else BASE_MODEL)
 MODEL = f"ollama:{MODEL_NAME}"
 
 # 2. PROMPT STRUCTURE
-PROMPT_TEMPLATE = "{question}\n\nData:\n{data_text}"
+INSTRUCTIONS = (
+    "The dataset is already loaded as a pandas DataFrame named df. "
+    "Use Python to analyze df and answer the question. "
+    "Do not access other files, shell commands or network services."
+)
 
 # 3. MLFLOW INITIALIZATION
-MLFLOW_DIR = HERE / ".mlflow"
+MLFLOW_DIR = HERE / ".mlflow_coding"
 MLFLOW_DIR.mkdir(exist_ok=True)
 mlflow.set_tracking_uri(f"sqlite:///{MLFLOW_DIR / 'mlflow.db'}")
 
@@ -61,34 +70,41 @@ mlflow.pydantic_ai.autolog(silent=True)
 logging.getLogger("mlflow.tracing.export.async_export_queue").setLevel(logging.WARNING)
 
 # 4. AGENT ARCHITECTURE
-agent = Agent(MODEL, model_settings=SETTINGS or None, retries=RETRIES or None)
-
 COLUMNS = """run_id trace_id timestamp design model_name settings question_index question
 answer reasoning status error latency_seconds input_tokens output_tokens total_tokens
 llm_request_count tool_call_count context_window_tokens
 peak_context_usage_percent_estimated observed_retries""".split()
 
 
+async def run_question(question, usage):
+    with TemporaryDirectory() as folder:
+        shutil.copyfile(DATA_FILE, Path(folder) / "data.csv")
+        async with IPythonKernel(cwd=folder) as kernel:
+            loaded = await kernel._run_cell(
+                "import pandas as pd; df = pd.read_csv('data.csv')",
+                silent=True,
+            )
+            if loaded.outcome != "ok":
+                raise RuntimeError(loaded.error)
+
+            agent = Agent(
+                MODEL,
+                model_settings=SETTINGS or None,
+                retries=RETRIES or None,
+                instructions=INSTRUCTIONS,
+                capabilities=[IPythonCodeMode(
+                    kernel=kernel, timeout=CELL_TIMEOUT, max_retries=CODE_RETRIES,
+                )],
+            )
+            return await agent.run(question, usage=usage)
+
+
 async def main():
     # 5. LOAD INPUTS AND PREPARE OLLAMA BEFORE MEASURING
     questions = pd.read_csv(QUESTIONS_FILE)["question"][:QUESTION_LIMIT]
-    data_text = pd.read_csv(DATA_FILE).to_csv(index=False)
 
     client = ollama.Client(host=os.environ["OLLAMA_BASE_URL"].removesuffix("/v1"))
-    try:
-        models = client.list().models
-    except ConnectionError:
-        print("Starting Ollama...", flush=True)
-        subprocess.Popen(
-            ["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
-        async with asyncio.timeout(30):
-            while True:
-                try:
-                    models = client.list().models
-                    break
-                except ConnectionError:
-                    await asyncio.sleep(1)
+    models = client.list().models
 
     if CONTEXT_WINDOW_TOKENS is not None and not any(
         m.model == MODEL_NAME for m in models
@@ -105,7 +121,11 @@ async def main():
     if CONTEXT_WINDOW_TOKENS is not None and context != CONTEXT_WINDOW_TOKENS:
         raise RuntimeError(f"Ollama context {context} differs from {CONTEXT_WINDOW_TOKENS}")
 
-    config = {}
+    config = {
+        "coding_cell_timeout_seconds": CELL_TIMEOUT,
+        "coding_max_retries": CODE_RETRIES,
+        "latency_includes_kernel_setup_and_cleanup": True,
+    }
     if SETTINGS:
         config["model_settings"] = SETTINGS
     if RETRIES:
@@ -134,7 +154,6 @@ async def main():
                 writer = csv.DictWriter(f, fieldnames=COLUMNS)
                 writer.writeheader()
                 for i, question in enumerate(questions, 1):
-                    prompt = PROMPT_TEMPLATE.format(question=question, data_text=data_text)
                     usage = RunUsage()
                     answer = reasoning = error = trace_id = ""
                     timestamp = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -145,7 +164,7 @@ async def main():
                                 trace_id = span.trace_id
                                 span.set_inputs({"question_index": i, "question": question})
                                 try:
-                                    task = agent.run(prompt, usage=usage)
+                                    task = run_question(question, usage)
                                     result = (await asyncio.wait_for(task, TIMEOUT)
                                               if TIMEOUT is not None else await task)
                                     answer = str(result.output)

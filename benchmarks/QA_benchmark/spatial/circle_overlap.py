@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Consider only objects with centroids in the
+Assume each object is a circle with its original area. Consider only objects with centroids in the
 bottom-left quadrant. How many exocrine_granules objects do not overlap any other circle?
 
 Answer calculation:
@@ -61,7 +61,7 @@ def generate_question(data, rng, labels):
         overlap_description = "do not overlap any other circle"
 
     question = (
-        f"Model objects as circles based on their areas. Consider only objects with "
+        f"Assume each object is a circle with its original area. Consider only objects with "
         f"centroids in {region_text}. How many {selected_class_text}objects "
         f"{overlap_description}?"
     )

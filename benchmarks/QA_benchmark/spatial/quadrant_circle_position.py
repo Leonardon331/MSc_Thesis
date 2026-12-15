@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model each object as a circle based on its area. How many pp_or_ghrelin circles lie partially
+Assume each object is a circle with its original area. How many pp_or_ghrelin circles lie partially
 inside the top-left quadrant?
 
 Answer calculation:
@@ -49,7 +49,7 @@ def generate_question(data, rng, labels):
         position_text = "intersect"
 
     question = (
-        "Model each object as a circle based on its area. "
+        "Assume each object is a circle with its original area. "
         f"How many {selected_class_text}circles {position_text} "
         f"the {QUADRANT_NAMES[quadrant - 1]} quadrant?"
     )

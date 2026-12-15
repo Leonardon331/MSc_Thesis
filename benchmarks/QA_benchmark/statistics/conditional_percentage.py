@@ -1,8 +1,8 @@
 """Conditional percentage
 
 Example question:
-Among all objects with circle diameter at least 30, what percentage have minimum intensity
-above 135? Use circles with the same area as each object.
+Among all objects with diameter at least 30, what percentage have minimum intensity
+above 135? Assume each object is a circle with its original area.
 
 Answer calculation:
 1. Select the specified population and derive any requested feature.
@@ -24,8 +24,7 @@ FEATURES = [
     "intensity_std",
     "intensity_min",
     "intensity_max",
-    "circularity",
-    "equivalent_diameter",
+    "diameter",
 ]
 
 
@@ -40,8 +39,7 @@ ROUNDING_INCREMENTS = {
     "intensity_std": 1,
     "intensity_min": 5,
     "intensity_max": 5,
-    "circularity": 0.05,
-    "equivalent_diameter": 5,
+    "diameter": 5,
 }
 
 
@@ -57,12 +55,7 @@ def generate_question(data, rng, labels):
     feature_columns = [feature]
     feature_methods = []
 
-    if feature == "circularity":
-        data = data.copy()
-        data[feature] = 4 * np.pi * data["area"] / data["perimeter"]**2
-        feature_columns = ["area", "perimeter"]
-        feature_methods = ["multiply", "power", "divide"]
-    elif feature == "equivalent_diameter":
+    if feature == "diameter":
         data = data.copy()
         data[feature] = 2 * np.sqrt(data["area"] / np.pi)
         feature_columns = ["area"]
@@ -85,8 +78,8 @@ def generate_question(data, rng, labels):
             f"to {selected_class}?"
         )
 
-        if feature == "equivalent_diameter":
-            question += " Use circles with the same area as each object."
+        if feature == "diameter":
+            question += " Assume each object is a circle with its original area."
 
         # Answer generation
         answer = 100 * selected.object_class.eq(selected_class).mean()
@@ -178,7 +171,7 @@ def generate_question(data, rng, labels):
     eligible_features = []
 
     for candidate_feature in FEATURES:
-        if candidate_feature not in [feature1, "circularity", "equivalent_diameter"]:
+        if candidate_feature not in [feature1, "diameter"]:
             eligible_features.append(candidate_feature)
 
     feature2 = rng.choice(eligible_features)
@@ -201,8 +194,8 @@ def generate_question(data, rng, labels):
         f"{threshold1}, what percentage have {feature2} above {threshold2}?"
     )
 
-    if feature1 == "equivalent_diameter":
-        question += " Use circles with the same area as each object."
+    if feature1 == "diameter":
+        question += " Assume each object is a circle with its original area."
 
     # Answer generation
     answer = 100 * selected[feature2].gt(threshold2).mean()

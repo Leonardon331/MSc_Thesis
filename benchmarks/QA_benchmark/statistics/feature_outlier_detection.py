@@ -22,8 +22,7 @@ FEATURES = [
     "intensity_std",
     "intensity_min",
     "intensity_max",
-    "circularity",
-    "equivalent_diameter",
+    "diameter",
 ]
 
 
@@ -36,12 +35,7 @@ def generate_question(data, rng, labels):
     feature_columns = [feature]
     feature_methods = []
 
-    if feature == "circularity":
-        data = data.copy()
-        data[feature] = 4 * np.pi * data["area"] / data["perimeter"]**2
-        feature_columns = ["area", "perimeter"]
-        feature_methods = ["multiply", "power", "divide"]
-    elif feature == "equivalent_diameter":
+    if feature == "diameter":
         data = data.copy()
         data[feature] = 2 * np.sqrt(data["area"] / np.pi)
         feature_columns = ["area"]
@@ -70,8 +64,8 @@ def generate_question(data, rng, labels):
     else:
         question = f"How many {condition}"
 
-    if feature == "equivalent_diameter":
-        question += " Use circles with the same area as each object."
+    if feature == "diameter":
+        question += " Assume each object is a circle with its original area."
 
     # Answer generation
     q1, q3 = selected_objects[feature].quantile([.25, .75], interpolation="linear")

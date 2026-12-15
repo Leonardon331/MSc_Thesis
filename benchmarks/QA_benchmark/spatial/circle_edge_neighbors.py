@@ -2,7 +2,7 @@
 
 Example question:
 The image is 5016 pixels wide and 5656 pixels high.
-Model objects as circles based on their areas. Overlapping circles have zero edge distance.
+Assume each object is a circle with its original area. Overlapping circles have zero edge distance.
 Which other pp_or_ghrelin objects are within 901 pixels of object 267, measured between
 circle edges? Return object IDs in ascending order.
 
@@ -75,7 +75,7 @@ def generate_question(data, rng, labels):
         question = f"How many {condition}"
 
     question = (
-        "Model objects as circles based on their areas. "
+        "Assume each object is a circle with its original area. "
         "Overlapping circles have zero edge distance. "
         + question
     )

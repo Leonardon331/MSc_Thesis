@@ -1,8 +1,8 @@
 """Relative difference between class means
 
 Example question:
-What is the percentage change in mean circle diameter from glucagon objects (reference) to
-nucleic_acids objects? Include the sign. Use circles with the same area as each object.
+What is the percentage change in mean diameter from glucagon objects (reference) to
+nucleic_acids objects? Include the sign. Assume each object is a circle with its original area.
 
 Answer calculation:
 1. Calculate the feature for each object if it is derived.
@@ -22,8 +22,7 @@ FEATURES = [
     "intensity_std",
     "intensity_min",
     "intensity_max",
-    "circularity",
-    "equivalent_diameter",
+    "diameter",
 ]
 
 
@@ -37,12 +36,7 @@ def generate_question(data, rng, labels):
     feature_columns = [feature]
     feature_methods = []
 
-    if feature == "circularity":
-        data = data.copy()
-        data[feature] = 4 * np.pi * data["area"] / data["perimeter"]**2
-        feature_columns = ["area", "perimeter"]
-        feature_methods = ["multiply", "power", "divide"]
-    elif feature == "equivalent_diameter":
+    if feature == "diameter":
         data = data.copy()
         data[feature] = 2 * np.sqrt(data["area"] / np.pi)
         feature_columns = ["area"]
@@ -56,8 +50,8 @@ def generate_question(data, rng, labels):
         f"(reference) to {class1} objects? Include the sign."
     )
 
-    if feature == "equivalent_diameter":
-        question += " Use circles with the same area as each object."
+    if feature == "diameter":
+        question += " Assume each object is a circle with its original area."
 
     # Answer generation
     class_mean, reference_mean = data.groupby("object_class")[feature].mean().loc[[class1, class2]]
