@@ -42,7 +42,7 @@ ROUNDING_INCREMENTS = {
 def generate_question(data, rng, labels):
     # Parameter sampling
     question_variant = rng.choice(["slope", "R-squared", "prediction"])
-    feature = rng.choice(FEATURES)
+    x_feature = rng.choice(FEATURES)
 
     # Choose one class, or use all objects.
     selected_class = rng.choice(sorted(data.object_class.unique()) + [None])
@@ -51,7 +51,6 @@ def generate_question(data, rng, labels):
     if selected_class is not None:
         selected_objects = data[data.object_class == selected_class]
 
-    x_feature = feature
     eligible_features = []
 
     for candidate_feature in FEATURES:
@@ -69,11 +68,11 @@ def generate_question(data, rng, labels):
     # Question generation
     if question_variant == "prediction":
         increment = ROUNDING_INCREMENTS[x_feature]
-        prediction_value = float(selected_objects[x_feature].median())
-        prediction_value = round(round(prediction_value / increment) * increment, 2)
+        predictor_value = float(selected_objects[x_feature].median())
+        predictor_value = round(round(predictor_value / increment) * increment, 2)
         question = (
             f"For {selected_class or 'all'} objects, what is the predicted {y_feature} "
-            f"at {x_feature} = {prediction_value}, using linear regression?"
+            f"at {x_feature} = {predictor_value}, using linear regression?"
         )
     else:
         question = (
@@ -85,7 +84,7 @@ def generate_question(data, rng, labels):
     regression = linregress(selected_objects[x_feature], selected_objects[y_feature])
 
     if question_variant == "prediction":
-        answer = regression.intercept + regression.slope * prediction_value
+        answer = regression.intercept + regression.slope * predictor_value
     elif question_variant == "slope":
         answer = regression.slope
     else:
@@ -101,12 +100,12 @@ def generate_question(data, rng, labels):
     methods = []
 
     if selected_class is not None:
-        methods.extend(["filter"])
+        methods.append("filter")
 
-    methods.extend(["regression"])
+    methods.append("regression")
 
     if question_variant == "prediction":
-        parameters["prediction_x"] = prediction_value
+        parameters["prediction_x"] = predictor_value
         methods.append("prediction")
 
     columns_used = []
